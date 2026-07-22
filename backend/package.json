@@ -1,0 +1,20 @@
+{
+  "name": "tufutfemmx-backend",
+  "version": "1.0.0",
+  "description": "TuFutFem MX backend API proxy",
+  "main": "server.js",
+  "type": "module",
+  "engines": { "node": ">=18.0.0" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.3.1",
+    "helmet": "^7.1.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

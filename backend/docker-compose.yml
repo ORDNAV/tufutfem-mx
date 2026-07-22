@@ -1,0 +1,62 @@
+version: '3.9'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tff-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"           # Change left side (host) if port 3000 is taken
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+      API_FOOTBALL_KEY: ${API_FOOTBALL_KEY:-}
+      LIGAMX_FEM_LEAGUE_ID: ${LIGAMX_FEM_LEAGUE_ID:-}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+      YOUTUBE_UPLOADS_PLAYLIST: ${YOUTUBE_UPLOADS_PLAYLIST:-}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-900000}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-200}
+    volumes:
+      # Mount HTML so you can update frontend without rebuilding
+      - ./public:/app/public:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Resource limits (adjust to your VPS specs)
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.5'
+
+  # Optional: Caddy for automatic HTTPS
+  # Uncomment when deploying to a real domain
+  # caddy:
+  #   image: caddy:2-alpine
+  #   container_name: tff-caddy
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - caddy_data:/data
+  #     - caddy_config:/config
+  #   depends_on:
+  #     backend:
+  #       condition: service_healthy
+
+# volumes:
+#   caddy_data:
+#   caddy_config:

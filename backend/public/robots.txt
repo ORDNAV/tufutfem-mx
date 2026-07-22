@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /health
+
+# Sitemap
+Sitemap: https://tufutfemmx.com/sitemap.xml
+
+# Crawl delay (be kind to search engines)
+Crawl-delay: 10
