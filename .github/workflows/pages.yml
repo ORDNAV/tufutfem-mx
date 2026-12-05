@@ -1,0 +1,50 @@
+name: Publicar sitio
+
+# Reconstruye los datos (noticias, partidos, tabla, videos) y publica en GitHub Pages.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7,37 * * * *"   # cada 30 minutos
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar sitio
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/
+          cp data/*.json _site/data/
+          # Datos de la publicación anterior: se conservan si una fuente falla hoy.
+          base="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/data"
+          for f in news scores videos; do
+            if curl -fsS -m 20 "$base/$f.json" -o "/tmp/$f.json" && python3 -m json.tool "/tmp/$f.json" > /dev/null; then
+              cp "/tmp/$f.json" "_site/data/$f.json"
+            fi
+          done
+
+      - name: Actualizar datos
+        run: python3 scripts/update_data.py _site/data
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

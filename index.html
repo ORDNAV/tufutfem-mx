@@ -307,6 +307,35 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
   .footer-grid{grid-template-columns:1fr}
   .article-item{grid-template-columns:90px 1fr}
 }
+
+/* ─── DATOS EN VIVO ──────────────────────────────────── */
+a.hero-mini,a.social-link{text-decoration:none;color:inherit;display:flex}
+a.social-link{display:block}
+.card-link{display:block;color:inherit;text-decoration:none;height:100%}
+.score-empty{font-family:var(--fu);font-size:12px;color:var(--text-3);padding:10px 0;text-align:center}
+.score-team img,.ag-team img,.tb-team img{width:22px;height:22px;object-fit:contain}
+.score-vs.pending{font-size:15px;color:var(--cyan)}
+.agenda-empty{font-family:var(--fu);font-size:12px;color:var(--text-3);padding:14px 0;text-align:center}
+.ag-group{font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--pink);margin:10px 0 4px}
+.ag-group:first-child{margin-top:0}
+.ag-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.ag-row:last-child{border-bottom:none}
+.ag-team{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--text);line-height:1.2;min-width:0}
+.ag-team.away{flex-direction:row-reverse;text-align:right}
+.ag-mid{text-align:center;font-family:var(--fu);min-width:62px}
+.ag-score{font-family:var(--fh);font-size:20px;color:var(--navy);letter-spacing:.03em}
+.ag-when{font-size:10px;color:var(--text-3);line-height:1.3}
+.ag-note{font-family:var(--fu);font-size:10px;color:var(--text-3);margin-top:10px;line-height:1.4}
+.tb{width:100%;border-collapse:collapse;font-size:12px}
+.tb th{font-family:var(--fu);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);text-align:center;padding:4px 3px;border-bottom:1px solid var(--rule)}
+.tb td{text-align:center;padding:7px 3px;border-bottom:1px solid var(--rule);color:var(--text-2)}
+.tb th:nth-child(2),.tb td:nth-child(2){text-align:left}
+.tb-team{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--text)}
+.tb td:last-child{font-weight:700;color:var(--navy)}
+.video-card-channel{font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pink);margin-bottom:4px}
+.video-card-thumb img,.social-card-thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.footer-bottom #data-stamp{text-align:right}
+.hero-lead .hero-img{display:none}
 </style>
 </head>
 <body>
@@ -316,27 +345,27 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
   <div class="container">
     <span class="topbar-date" id="topbar-date"></span>
     <div class="topbar-socials">
-      <a href="#" aria-label="TikTok">
+      <a href="https://www.tiktok.com/@tufutfemmx" aria-label="TikTok" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.27 8.27 0 0 0 4.84 1.54V7a4.85 4.85 0 0 1-1.07-.31z"/></svg>
       </a>
-      <a href="#" aria-label="Instagram">
+      <a href="https://www.instagram.com/tufutfemmx" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
       </a>
-      <a href="#" aria-label="X / Twitter">
+      <a href="https://x.com/TuFutFemMX" aria-label="X / Twitter" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.763l7.731-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
-      <a href="#" aria-label="YouTube">
+      <a href="https://www.youtube.com/@tufutfemmx" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
       </a>
     </div>
-    <a href="#newsletter" class="topbar-cta">📧 Newsletter</a>
+    <a href="https://www.youtube.com/@tufutfemmx" class="topbar-cta" target="_blank" rel="noopener noreferrer">▶ Canal de YouTube</a>
   </div>
 </div>
 
 <!-- ─── NAV ──────────────────────────────────────────── -->
 <nav id="main-nav" role="navigation" aria-label="Navegación principal">
   <div class="container nav-inner">
-    <a href="/" class="nav-logo" aria-label="TuFutFem MX — Inicio">
+    <a href="./" class="nav-logo" aria-label="TuFutFem MX — Inicio">
       <!-- SVG Shield Logo -->
       <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M22 2 L40 8 L40 24 C40 34 22 42 22 42 C22 42 4 34 4 24 L4 8 Z" fill="#091550" stroke="#E5197B" stroke-width="2"/>
@@ -352,7 +381,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
       <a href="#seleccion" role="listitem">Selección Nacional</a>
       <a href="#noticias" role="listitem">Noticias</a>
       <a href="#multimedia" role="listitem">Multimedia</a>
-      <a href="#podcast" role="listitem">Podcast</a>
+      <a href="#redes" role="listitem">Redes</a>
     </div>
     <div class="nav-search">
       <button id="search-btn" aria-label="Buscar" aria-expanded="false" aria-controls="search-overlay">
@@ -376,16 +405,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
     <span class="ticker-label">⚡ Hoy</span>
     <div class="ticker-track-wrap" style="flex:1;overflow:hidden">
       <div class="ticker-track" id="ticker-track">
-        <span class="ticker-item">Liga MX Femenil — Jornada 16 en curso</span>
-        <span class="ticker-item">Las Guerreras convocan a 23 jugadoras para la fecha FIFA</span>
-        <span class="ticker-item">Tigres Femenil lidera la tabla general con 38 puntos</span>
-        <span class="ticker-item">América Femenil confirma refuerzo de cara al Apertura</span>
-        <span class="ticker-item">Chivas Femenil avanza a semifinales del torneo de copa</span>
-        <span class="ticker-item">Liga MX Femenil — Jornada 16 en curso</span>
-        <span class="ticker-item">Las Guerreras convocan a 23 jugadoras para la fecha FIFA</span>
-        <span class="ticker-item">Tigres Femenil lidera la tabla general con 38 puntos</span>
-        <span class="ticker-item">América Femenil confirma refuerzo de cara al Apertura</span>
-        <span class="ticker-item">Chivas Femenil avanza a semifinales del torneo de copa</span>
+        <span class="ticker-item">Cargando titulares…</span>
       </div>
     </div>
   </div>
@@ -398,78 +418,72 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
     <article class="hero-lead">
       <div class="hero-img">
         <div class="hero-img-placeholder">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7l4.5 3.3-1.7 5.2H9.2L7.5 10.3z"/></svg>
         </div>
       </div>
       <div class="hero-meta">
-        <span class="hero-category">Liga MX Femenil</span>
+        <span class="hero-category" id="hero-cat">Lo más reciente</span>
         <span class="hero-date" id="hero-date"></span>
       </div>
-      <h1 class="hero-title">Tigres Femenil destrona a Chivas y se consolida en la cima de la Liga MX Femenil</h1>
-      <p class="hero-excerpt">Con un doblete de Licha Cervantes y una actuación sólida en defensa, las regiomontanas sellaron una victoria 3-1 que las mantiene invictas en el torneo y con ventaja de cinco puntos sobre América Femenil.</p>
-      <a href="#" class="hero-cta">
-        Leer más
+      <h1 class="hero-title" id="hero-title">Cargando titulares…</h1>
+      <p class="hero-excerpt" id="hero-excerpt"></p>
+      <a href="#noticias" class="hero-cta" id="hero-cta" target="_blank" rel="noopener noreferrer">
+        Leer en la fuente
         <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
     </article>
 
     <!-- Right column -->
     <div class="hero-right">
-      <!-- Live scores -->
       <div class="score-card" id="score-card">
         <div class="score-card-header">
-          <span class="score-card-title">Resultados</span>
-          <span class="badge-live" id="live-badge" style="display:none">En Vivo</span>
+          <span class="score-card-title" id="score-card-title">Liga MX Femenil</span>
+          <span class="badge-live" id="live-badge" style="display:none">En juego</span>
         </div>
         <div id="score-matches">
-          <div class="score-match">
-            <div class="score-team"><span class="score-team-name">Tigres</span></div>
-            <div>
-              <div class="score-vs">3 <span>–</span> 1</div>
-              <div class="score-time">FT · J16</div>
-            </div>
-            <div class="score-team"><span class="score-team-name">Chivas</span></div>
-          </div>
-          <div class="score-match">
-            <div class="score-team"><span class="score-team-name">América</span></div>
-            <div>
-              <div class="score-vs">2 <span>–</span> 0</div>
-              <div class="score-time">FT · J16</div>
-            </div>
-            <div class="score-team"><span class="score-team-name">Atlas</span></div>
-          </div>
+          <div class="score-empty">Cargando partidos…</div>
         </div>
       </div>
-
-      <!-- Mini story 1 -->
-      <div class="hero-mini">
+      <a class="hero-mini" id="hero-mini-1" href="#noticias" target="_blank" rel="noopener noreferrer">
         <div class="hero-mini-body">
-          <div class="hero-mini-cat">Selección Nacional</div>
-          <div class="hero-mini-title">Las Guerreras inician preparación para Copa Oro</div>
+          <div class="hero-mini-cat"></div>
+          <div class="hero-mini-title">Cargando…</div>
         </div>
-      </div>
-
-      <!-- Mini story 2 -->
-      <div class="hero-mini">
+      </a>
+      <a class="hero-mini" id="hero-mini-2" href="#noticias" target="_blank" rel="noopener noreferrer">
         <div class="hero-mini-body">
-          <div class="hero-mini-cat">Internacional</div>
-          <div class="hero-mini-title">Doble Mía: Swiatek reina en Roland Garros 2025</div>
+          <div class="hero-mini-cat"></div>
+          <div class="hero-mini-title">Cargando…</div>
         </div>
-      </div>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- ─── SOCIAL FEEDS ──────────────────────────────────── -->
-<section class="social-feeds" aria-labelledby="social-title">
+<section class="social-feeds" id="redes" aria-labelledby="social-title">
   <div class="container">
     <div class="section-header">
       <h2 class="section-title" id="social-title">Redes <span>Sociales</span></h2>
-      <a href="#" class="section-more">Ver todo →</a>
     </div>
     <div class="social-grid">
-      <!-- TikTok -->
-      <div class="social-card">
+      <a class="social-card social-link" id="social-yt" href="https://www.youtube.com/@tufutfemmx" target="_blank" rel="noopener noreferrer">
+        <div class="social-card-header">
+          <div class="social-platform" style="color:#FF0000">
+            <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+            YouTube
+          </div>
+          <span style="font-family:var(--fu);font-size:10px;color:var(--text-3)">@tufutfemmx</span>
+        </div>
+        <div class="social-card-thumb" id="social-yt-thumb" style="background:linear-gradient(135deg,#8B0000,#FF0000)">
+          <svg fill="white" viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        </div>
+        <div class="social-card-body">
+          <p class="social-card-text" id="social-yt-text">Canal de TuFutFemMX en YouTube.</p>
+          <div class="social-card-meta" id="social-yt-meta"><span>Abrir canal →</span></div>
+        </div>
+      </a>
+      <a class="social-card social-link" href="https://www.tiktok.com/@tufutfemmx" target="_blank" rel="noopener noreferrer">
         <div class="social-card-header">
           <div class="social-platform" style="color:#000">
             <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.27 8.27 0 0 0 4.84 1.54V7a4.85 4.85 0 0 1-1.07-.31z"/></svg>
@@ -478,15 +492,14 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
           <span style="font-family:var(--fu);font-size:10px;color:var(--text-3)">@tufutfemmx</span>
         </div>
         <div class="social-card-thumb" style="background:linear-gradient(135deg,#010101,#2a2a2a)">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          <svg fill="white" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.27 8.27 0 0 0 4.84 1.54V7a4.85 4.85 0 0 1-1.07-.31z"/></svg>
         </div>
         <div class="social-card-body">
-          <p class="social-card-text">¡El gol más hermoso de la jornada! 🔥 Licha Cervantes de volea desde fuera del área. #LigaMXFemenil #TFF</p>
-          <div class="social-card-meta"><span>❤️ 4.2K</span><span>⚽ Hace 2h</span></div>
+          <p class="social-card-text">TuFutFemMX en TikTok.</p>
+          <div class="social-card-meta"><span>Abrir perfil →</span></div>
         </div>
-      </div>
-      <!-- Instagram -->
-      <div class="social-card">
+      </a>
+      <a class="social-card social-link" href="https://www.instagram.com/tufutfemmx" target="_blank" rel="noopener noreferrer">
         <div class="social-card-header">
           <div class="social-platform" style="color:#E1306C">
             <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -495,47 +508,29 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
           <span style="font-family:var(--fu);font-size:10px;color:var(--text-3)">@tufutfemmx</span>
         </div>
         <div class="social-card-thumb" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">
-          <svg viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4z"/></svg>
+          <svg fill="white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         </div>
         <div class="social-card-body">
-          <p class="social-card-text">Noche mágica en el Estadio Universitario 🌟 Las campeonas posaron con el trofeo de la Jornada. ¡Qué orgullo! 💪 #TigresFemenil</p>
-          <div class="social-card-meta"><span>❤️ 9.7K</span><span>📸 Hace 4h</span></div>
+          <p class="social-card-text">TuFutFemMX en Instagram.</p>
+          <div class="social-card-meta"><span>Abrir perfil →</span></div>
         </div>
-      </div>
-      <!-- Twitter/X -->
-      <div class="social-card">
+      </a>
+      <a class="social-card social-link" href="https://x.com/TuFutFemMX" target="_blank" rel="noopener noreferrer">
         <div class="social-card-header">
           <div class="social-platform" style="color:#000">
             <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.763l7.731-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
             X / Twitter
           </div>
-          <span style="font-family:var(--fu);font-size:10px;color:var(--text-3)">@tufutfemmx</span>
+          <span style="font-family:var(--fu);font-size:10px;color:var(--text-3)">@TuFutFemMX</span>
         </div>
         <div class="social-card-thumb" style="background:#000">
-          <svg viewBox="0 0 24 24" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.763l7.731-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <svg fill="white" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.763l7.731-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </div>
         <div class="social-card-body">
-          <p class="social-card-text">🚨 OFICIAL: América Femenil anuncia la contratación de Charlyn Corral para el Apertura 2025. Bienvenida a las Águilas. #AmericaFemenil #LigaMXFemenil</p>
-          <div class="social-card-meta"><span>🔁 1.2K</span><span>💬 Hace 1h</span></div>
+          <p class="social-card-text">TuFutFemMX en X.</p>
+          <div class="social-card-meta"><span>Abrir perfil →</span></div>
         </div>
-      </div>
-      <!-- YouTube -->
-      <div class="social-card">
-        <div class="social-card-header">
-          <div class="social-platform" style="color:#FF0000">
-            <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
-            YouTube
-          </div>
-          <span style="font-family:var(--fu);font-size:10px;color:var(--text-3)">TuFutFem MX</span>
-        </div>
-        <div class="social-card-thumb" style="background:linear-gradient(135deg,#8B0000,#FF0000)">
-          <svg viewBox="0 0 24 24" fill="white"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
-        </div>
-        <div class="social-card-body">
-          <p class="social-card-text">NUEVO VIDEO ▶️ Análisis táctico: ¿Por qué Tigres Femenil es el mejor equipo del torneo? Explicamos su sistema de juego. ¡Ya disponible!</p>
-          <div class="social-card-meta"><span>▶️ 18K vistas</span><span>Hace 6h</span></div>
-        </div>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -543,11 +538,10 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
 <!-- ─── MAIN CONTENT ──────────────────────────────────── -->
 <main class="main-content" id="noticias" aria-label="Contenido principal">
   <div class="container main-grid">
-    <!-- Article list -->
     <section aria-labelledby="news-title">
       <div class="section-header">
         <h2 class="section-title" id="news-title">Últimas <span>Noticias</span></h2>
-        <a href="#" class="section-more">Todas las noticias →</a>
+        <a href="https://news.google.com/search?q=futbol%20femenil%20mexico&hl=es-419&gl=MX&ceid=MX%3Aes-419" class="section-more" target="_blank" rel="noopener noreferrer">Más en Google News →</a>
       </div>
       <div class="article-list" id="article-list">
         <div id="articles-loading">
@@ -556,69 +550,27 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
       </div>
     </section>
 
-    <!-- Sidebar -->
     <aside class="sidebar" aria-label="Panel lateral">
-      <!-- Scores / Agenda -->
-      <div class="sidebar-block">
+      <div class="sidebar-block" id="agenda">
         <div class="sidebar-block-header">Agenda y <span>Resultados</span></div>
-        <div class="sidebar-block-body" style="padding:0" id="sofascore-container">
-          <iframe
-            id="sofascore-iframe"
-            class="sidebar-scores-iframe"
-            title="Resultados Liga MX Femenil"
-            loading="lazy"
-            sandbox="allow-scripts allow-same-origin allow-popups"
-            src="about:blank"
-          ></iframe>
-          <noscript>
-            <p style="padding:16px;font-size:13px;color:var(--text-3)">Activa JavaScript para ver los resultados en vivo.</p>
-          </noscript>
+        <div class="sidebar-block-body" id="agenda-body">
+          <div class="agenda-empty">Cargando partidos…</div>
         </div>
       </div>
 
-      <!-- Sidebar news -->
+      <div class="sidebar-block" id="tabla">
+        <div class="sidebar-block-header">Tabla <span>General</span></div>
+        <div class="sidebar-block-body" id="tabla-body">
+          <div class="agenda-empty">Cargando tabla…</div>
+        </div>
+      </div>
+
       <div class="sidebar-block">
         <div class="sidebar-block-header">Noticias <span>Recientes</span></div>
         <div class="sidebar-block-body">
           <ul class="sidebar-news" id="sidebar-news">
             <li><div style="padding:20px;text-align:center;color:var(--text-3);font-size:12px;font-family:var(--fu)">Cargando…</div></li>
           </ul>
-        </div>
-      </div>
-
-      <!-- Podcast -->
-      <div class="sidebar-block" id="podcast">
-        <div class="sidebar-block-header">🎙️ <span>Podcast</span></div>
-        <div class="sidebar-block-body">
-          <div class="podcast-block">
-            <div class="podcast-item">
-              <button class="podcast-play" aria-label="Reproducir episodio 1">
-                <svg viewBox="0 0 16 16"><path d="M3 2l10 6-10 6z"/></svg>
-              </button>
-              <div class="podcast-info">
-                <div class="podcast-title">Tigres imparables: Análisis de la J16</div>
-                <div class="podcast-dur">Ep. 48 · 42 min</div>
-              </div>
-            </div>
-            <div class="podcast-item">
-              <button class="podcast-play" aria-label="Reproducir episodio 2">
-                <svg viewBox="0 0 16 16"><path d="M3 2l10 6-10 6z"/></svg>
-              </button>
-              <div class="podcast-info">
-                <div class="podcast-title">Las Guerreras y la Copa Oro: Expectativas</div>
-                <div class="podcast-dur">Ep. 47 · 38 min</div>
-              </div>
-            </div>
-            <div class="podcast-item">
-              <button class="podcast-play" aria-label="Reproducir episodio 3">
-                <svg viewBox="0 0 16 16"><path d="M3 2l10 6-10 6z"/></svg>
-              </button>
-              <div class="podcast-info">
-                <div class="podcast-title">Mercado de fichajes: Quién llega y quién sale</div>
-                <div class="podcast-dur">Ep. 46 · 51 min</div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </aside>
@@ -630,50 +582,9 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
   <div class="container">
     <div class="section-header">
       <h2 class="section-title" style="color:#fff" id="liga-title">Liga MX <span style="color:var(--pink)">Femenil</span></h2>
-      <a href="#" class="section-more" style="color:var(--cyan)">Ver todo →</a>
+      <a href="#agenda" class="section-more" style="color:var(--cyan)">Agenda y tabla →</a>
     </div>
-    <div class="liga-grid">
-      <article class="liga-card">
-        <div class="liga-card-img">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8l2 4h4l-3 3 1 4-4-2-4 2 1-4-3-3h4z"/></svg>
-        </div>
-        <div class="liga-card-body">
-          <div class="liga-card-cat">Tabla General</div>
-          <div class="liga-card-title">Tigres Femenil, líderes invictos con 38 puntos en 16 jornadas</div>
-          <div class="liga-card-date">16 Jun 2025</div>
-        </div>
-      </article>
-      <article class="liga-card">
-        <div class="liga-card-img">
-          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.8L12 17.7l-6.2 3.3L7 14.2 2 9.3l7-1z"/></svg>
-        </div>
-        <div class="liga-card-body">
-          <div class="liga-card-cat">Goleadoras</div>
-          <div class="liga-card-title">Licha Cervantes: 14 goles y firme candidata al Balón de Oro Femenil</div>
-          <div class="liga-card-date">15 Jun 2025</div>
-        </div>
-      </article>
-      <article class="liga-card">
-        <div class="liga-card-img">
-          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <div class="liga-card-body">
-          <div class="liga-card-cat">Equipos</div>
-          <div class="liga-card-title">Chivas Femenil renueva plantilla con tres incorporaciones de la NWSL</div>
-          <div class="liga-card-date">14 Jun 2025</div>
-        </div>
-      </article>
-      <article class="liga-card">
-        <div class="liga-card-img">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        </div>
-        <div class="liga-card-body">
-          <div class="liga-card-cat">Análisis</div>
-          <div class="liga-card-title">El sistema 4-3-3 de América Femenil que revolucionó el fútbol mexicano</div>
-          <div class="liga-card-date">13 Jun 2025</div>
-        </div>
-      </article>
-    </div>
+    <div class="liga-grid" id="liga-grid"></div>
   </div>
 </section>
 
@@ -682,37 +593,8 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
   <div class="container">
     <div class="section-header">
       <h2 class="section-title" id="seleccion-title">Selección <span>Nacional</span></h2>
-      <a href="#" class="section-more">Ver todo →</a>
     </div>
-    <div class="seleccion-grid">
-      <article class="seleccion-main" aria-label="Artículo destacado Selección Nacional">
-        <div class="seleccion-main-body">
-          <div class="seleccion-main-cat">⚽ Las Guerreras</div>
-          <h3 class="seleccion-main-title">México convoca a 23 jugadoras para la fecha FIFA de julio: Brizuela y Sánchez encabezan la lista</h3>
-          <div class="seleccion-main-date">17 Jun 2025</div>
-        </div>
-      </article>
-      <div class="seleccion-secondary">
-        <article class="seleccion-card">
-          <div class="seleccion-card-img">
-            <svg viewBox="0 0 24 24" stroke="var(--navy)" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          </div>
-          <div class="seleccion-card-body">
-            <div class="seleccion-card-cat">Copa Oro</div>
-            <h3 class="seleccion-card-title">México sub-20 avanza a la final de la Copa Oro Femenil con goleada 4-1 sobre Costa Rica</h3>
-          </div>
-        </article>
-        <article class="seleccion-card">
-          <div class="seleccion-card-img">
-            <svg viewBox="0 0 24 24" stroke="var(--navy)" fill="none" stroke-width="1.5"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.8L12 17.7l-6.2 3.3L7 14.2 2 9.3l7-1z"/></svg>
-          </div>
-          <div class="seleccion-card-body">
-            <div class="seleccion-card-cat">FIFA Ranking</div>
-            <h3 class="seleccion-card-title">Las Guerreras escalan al puesto 24 del ranking FIFA y marcan récord histórico para México</h3>
-          </div>
-        </article>
-      </div>
-    </div>
+    <div class="seleccion-grid" id="seleccion-grid"></div>
   </div>
 </section>
 
@@ -721,110 +603,21 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
   <div class="container">
     <div class="section-header">
       <h2 class="section-title" id="videos-title">🎬 Multi<span>media</span></h2>
-      <a href="#" class="section-more">Ver canal →</a>
+      <a href="https://www.youtube.com/@tufutfemmx" class="section-more" target="_blank" rel="noopener noreferrer">Ver canal →</a>
     </div>
     <div class="videos-grid" id="videos-grid">
-      <!-- Populated by JS or static fallback -->
-      <article class="video-card">
-        <div class="video-card-thumb">
-          <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
-          <div class="video-play-btn"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="rgba(0,0,0,.5)"/><path d="M24 20l20 10-20 10z" fill="white"/></svg></div>
-        </div>
-        <div class="video-card-body">
-          <div class="video-card-title">Resumen J16: Todos los goles de la jornada — Liga MX Femenil</div>
-          <div class="video-card-meta">248K vistas · Hace 2 días</div>
-        </div>
-      </article>
-      <article class="video-card">
-        <div class="video-card-thumb">
-          <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
-          <div class="video-play-btn"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="rgba(0,0,0,.5)"/><path d="M24 20l20 10-20 10z" fill="white"/></svg></div>
-        </div>
-        <div class="video-card-body">
-          <div class="video-card-title">Análisis táctico: El secreto del juego de Tigres Femenil con Licha Cervantes</div>
-          <div class="video-card-meta">134K vistas · Hace 4 días</div>
-        </div>
-      </article>
-      <article class="video-card">
-        <div class="video-card-thumb">
-          <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
-          <div class="video-play-btn"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="rgba(0,0,0,.5)"/><path d="M24 20l20 10-20 10z" fill="white"/></svg></div>
-        </div>
-        <div class="video-card-body">
-          <div class="video-card-title">Las Guerreras: Entrenamiento rumbo a la Copa Oro — Acceso exclusivo</div>
-          <div class="video-card-meta">87K vistas · Hace 6 días</div>
-        </div>
-      </article>
+      <div class="agenda-empty">Cargando videos…</div>
     </div>
   </div>
 </section>
 
-<!-- ─── TENNIS ────────────────────────────────────────── -->
-<section class="tennis" aria-labelledby="tennis-title">
+<!-- ─── INTERNACIONAL ─────────────────────────────────── -->
+<section class="tennis" id="internacional" aria-labelledby="tennis-title">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title" style="color:#fff" id="tennis-title">🎾 <span style="color:var(--cyan)">Internacional</span></h2>
-      <a href="#" class="section-more" style="color:var(--cyan)">Ver todo →</a>
+      <h2 class="section-title" style="color:#fff" id="tennis-title">🌍 <span style="color:var(--cyan)">Internacional</span></h2>
     </div>
-    <div class="tennis-grid">
-      <article class="tennis-card">
-        <div class="tennis-card-img">
-          <svg viewBox="0 0 24 24" fill="var(--cyan)"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2a10 10 0 0 1 0 20" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M2 12c3 0 5-5 5-10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
-        </div>
-        <div class="tennis-card-body">
-          <div class="tennis-card-cat">🎾 Roland Garros</div>
-          <div class="tennis-card-title">Swiatek domina a Gauff en la final y conquista Roland Garros por quinta vez</div>
-          <div class="tennis-card-date">8 Jun 2025</div>
-        </div>
-      </article>
-      <article class="tennis-card">
-        <div class="tennis-card-img">
-          <svg viewBox="0 0 24 24" fill="var(--cyan)"><path d="M12 2l3 6.3L22 9.3l-5 4.9 1.2 6.8L12 17.7l-6.2 3.3L7 14.2 2 9.3l7-1z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        </div>
-        <div class="tennis-card-body">
-          <div class="tennis-card-cat">🌍 WTA Tour</div>
-          <div class="tennis-card-title">Ranking WTA: Coco Gauff sube al segundo lugar tras su actuación en tierra batida</div>
-          <div class="tennis-card-date">10 Jun 2025</div>
-        </div>
-      </article>
-      <article class="tennis-card">
-        <div class="tennis-card-img">
-          <svg viewBox="0 0 24 24" fill="var(--cyan)"><rect x="2" y="3" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.5"/></svg>
-        </div>
-        <div class="tennis-card-body">
-          <div class="tennis-card-cat">🏆 Wimbledon</div>
-          <div class="tennis-card-title">El camino a Wimbledon 2025: Favoritas, promesas y las claves en pasto</div>
-          <div class="tennis-card-date">12 Jun 2025</div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ─── NEWSLETTER ────────────────────────────────────── -->
-<section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
-  <div class="container newsletter-inner">
-    <div class="newsletter-copy">
-      <div class="newsletter-eyebrow">📧 Únete a la comunidad</div>
-      <h2 class="newsletter-title" id="newsletter-title">No te pierdas nada del fútbol femenil</h2>
-    </div>
-    <div style="flex:1;max-width:440px">
-      <form class="newsletter-form" id="newsletter-form" novalidate aria-label="Formulario de suscripción">
-        <label for="nl-email" class="sr-only">Tu correo electrónico</label>
-        <input
-          type="email"
-          id="nl-email"
-          class="newsletter-input"
-          placeholder="tu@correo.com"
-          required
-          autocomplete="email"
-          aria-describedby="nl-error"
-        >
-        <button type="submit" class="newsletter-btn">Suscribirse</button>
-      </form>
-      <div id="nl-error" role="alert" aria-live="polite" style="color:rgba(255,255,255,.85);font-size:12px;margin-top:4px;font-family:var(--fu);display:none"></div>
-      <div class="newsletter-confirm" id="nl-confirm" role="status" aria-live="polite">¡Listo! Te has suscrito correctamente ✓</div>
-    </div>
+    <div class="tennis-grid" id="intl-grid"></div>
   </div>
 </section>
 
@@ -841,52 +634,41 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
             <text x="22" y="33" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="9" fill="#00C8EC" letter-spacing="2">MX</text>
           </svg>
         </div>
-        <p class="footer-brand-desc">Tu portal de referencia del fútbol femenil mexicano. Liga MX Femenil, Selección Nacional y más.</p>
+        <p class="footer-brand-desc">Portal de fútbol femenil mexicano: Liga MX Femenil, Selección Nacional y más.</p>
         <div class="footer-brand-socials">
-          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.27 8.27 0 0 0 4.84 1.54V7a4.85 4.85 0 0 1-1.07-.31z"/></svg></a>
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
-          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a>
+          <a href="https://www.tiktok.com/@tufutfemmx" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.88a8.27 8.27 0 0 0 4.84 1.54V7a4.85 4.85 0 0 1-1.07-.31z"/></svg></a>
+          <a href="https://www.instagram.com/tufutfemmx" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="https://x.com/TuFutFemMX" aria-label="X / Twitter" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.763l7.731-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://www.youtube.com/@tufutfemmx" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a>
         </div>
       </div>
       <div>
         <div class="footer-col-title">Liga MX Femenil</div>
         <ul class="footer-links">
-          <li><a href="#">Tabla General</a></li>
-          <li><a href="#">Goleadoras</a></li>
-          <li><a href="#">Calendario</a></li>
-          <li><a href="#">Equipos</a></li>
-          <li><a href="#">Estadísticas</a></li>
+          <li><a href="#liga">Noticias de la liga</a></li>
+          <li><a href="#agenda">Agenda y resultados</a></li>
+          <li><a href="#tabla">Tabla general</a></li>
         </ul>
       </div>
       <div>
         <div class="footer-col-title">Selección Nacional</div>
         <ul class="footer-links">
-          <li><a href="#">Las Guerreras</a></li>
-          <li><a href="#">Resultados</a></li>
-          <li><a href="#">Convocatoria</a></li>
-          <li><a href="#">Copa Oro</a></li>
-          <li><a href="#">Historia</a></li>
+          <li><a href="#seleccion">Noticias de la Selección</a></li>
+          <li><a href="#internacional">Internacional</a></li>
         </ul>
       </div>
       <div>
         <div class="footer-col-title">TuFutFem MX</div>
         <ul class="footer-links">
-          <li><a href="#">Nosotros</a></li>
-          <li><a href="#">Multimedia</a></li>
-          <li><a href="#podcast">Podcast</a></li>
-          <li><a href="#newsletter">Newsletter</a></li>
-          <li><a href="mailto:contacto@tufutfemmx.com">Contacto</a></li>
-          <li><a href="/privacidad">Aviso de Privacidad</a></li>
+          <li><a href="#multimedia">Multimedia</a></li>
+          <li><a href="#redes">Redes sociales</a></li>
+          <li><a href="https://www.facebook.com/Tufutfemmx" target="_blank" rel="noopener noreferrer">Facebook</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="footer-year"></span> TuFutFem MX. Todos los derechos reservados.</span>
-      <div style="display:flex;gap:16px">
-        <a href="/privacidad">Privacidad</a>
-        <a href="/terminos">Términos</a>
-        <a href="/cookies">Cookies</a>
-      </div>
+      <span>© <span id="footer-year"></span> TuFutFem MX.</span>
+      <span id="data-stamp">Noticias: Google News · Partidos y tabla: TheSportsDB · Videos: YouTube</span>
     </div>
   </div>
 </footer>
@@ -897,47 +679,40 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
 
 /* ── CONFIG ─────────────────────────────────────────── */
 const CFG = {
-  backend: {
-    /* null  = use allorigins CORS proxy (dev/standalone mode)
-       ''    = same-origin backend (Express serves this HTML at port 3000)
-       'https://your-domain.com' = external backend URL */
-    url: null
+  data: 'data/',                       // JSON generados por scripts/update_data.py
+  refresh: 5 * 60 * 1000,              // relectura de los JSON
+  live: {
+    url: 'https://www.thesportsdb.com/api/v1/json/123/eventsday.php',
+    league: '5206',
+    every: 3 * 60 * 1000,              // solo mientras hay partido en la ventana
+    windowMs: 150 * 60 * 1000          // inicio .. inicio + 2 h 30
   },
-  sofascore: {
-    tournamentId: 'FIND_IN_URL', // Browse sofascore.com → Liga MX Femenil → copy ID from URL
-    seasonId:     'FIND_IN_URL', // Click current season → copy season ID
-    widgetType:   'matches'      // 'matches' or 'standings/home'
-  },
-  news: {
-    feeds: [
-      'liga+mx+femenil',
-      'seleccion+mexicana+femenil',
-      'futbol+femenil+mexico'
-    ],
-    maxArticles: 12
-  },
-  refresh: {
-    news:   5 * 60 * 1000,   // 5 min
-    videos: 10 * 60 * 1000   // 10 min
-  }
+  tz: 'America/Mexico_City',
+  maxArticles: 12
 };
 
 /* ── UTILS ──────────────────────────────────────────── */
-function sanitizeText(str) {
+function esc(str) {
   const d = document.createElement('div');
-  d.textContent = str;
-  return d.innerHTML;
+  d.textContent = str == null ? '' : String(str);
+  return d.innerHTML.replace(/"/g, '&quot;');
 }
+function safeUrl(u) { return typeof u === 'string' && /^https:\/\//.test(u) ? esc(u) : '#'; }
+function $(id) { return document.getElementById(id); }
 
 function relativeTime(dateStr) {
-  try {
-    const diff = (Date.now() - new Date(dateStr).getTime()) / 1000;
-    if (diff < 60)   return 'Ahora';
-    if (diff < 3600) return `Hace ${Math.floor(diff/60)}min`;
-    if (diff < 86400) return `Hace ${Math.floor(diff/3600)}h`;
-    return `Hace ${Math.floor(diff/86400)}d`;
-  } catch { return ''; }
+  const t = new Date(dateStr).getTime();
+  if (isNaN(t)) return '';
+  const diff = (Date.now() - t) / 1000;
+  if (diff < 60) return 'Ahora';
+  if (diff < 3600) return `Hace ${Math.floor(diff / 60)} min`;
+  if (diff < 86400) return `Hace ${Math.floor(diff / 3600)} h`;
+  return `Hace ${Math.floor(diff / 86400)} d`;
 }
+function fmt(dateStr, opts) {
+  return new Date(dateStr).toLocaleString('es-MX', Object.assign({ timeZone: CFG.tz }, opts));
+}
+function shortTeam(n) { return String(n || '').replace(/\s+Femenil$/i, ''); }
 
 const GRADIENT_COLORS = [
   'linear-gradient(135deg,#091550,#0D1C6A)',
@@ -946,309 +721,418 @@ const GRADIENT_COLORS = [
   'linear-gradient(135deg,#3a1a8a,#5a2aaa)'
 ];
 
-/* ── DATE DISPLAYS ──────────────────────────────────── */
-(function() {
+async function getJSON(name) {
+  // Un valor distinto cada minuto evita la caché del CDN sin anularla del todo.
+  const res = await fetch(`${CFG.data}${name}?t=${Math.floor(Date.now() / 60000)}`,
+    { signal: AbortSignal.timeout(10000) });
+  if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+  return res.json();
+}
+
+/* ── FECHAS ─────────────────────────────────────────── */
+(function () {
   const now = new Date();
-  const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
-  const dateStr = now.toLocaleDateString('es-MX', opts);
-  const el = document.getElementById('topbar-date');
-  if (el) el.textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
-
-  const heroDate = document.getElementById('hero-date');
-  if (heroDate) heroDate.textContent = now.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'});
-
-  const footerYear = document.getElementById('footer-year');
-  if (footerYear) footerYear.textContent = now.getFullYear();
+  const s = now.toLocaleDateString('es-MX', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  if ($('topbar-date')) $('topbar-date').textContent = s.charAt(0).toUpperCase() + s.slice(1);
+  if ($('footer-year')) $('footer-year').textContent = now.getFullYear();
 })();
 
-/* ── SEARCH OVERLAY ─────────────────────────────────── */
-(function() {
-  const btn     = document.getElementById('search-btn');
-  const overlay = document.getElementById('search-overlay');
-  const closeBtn = document.getElementById('search-close');
-  const input   = document.getElementById('search-input');
-
+/* ── BÚSQUEDA ───────────────────────────────────────── */
+(function () {
+  const btn = $('search-btn'), overlay = $('search-overlay');
+  const closeBtn = $('search-close'), input = $('search-input');
   if (!btn || !overlay) return;
-
   function openSearch() {
     overlay.classList.add('open');
-    btn.setAttribute('aria-expanded','true');
+    btn.setAttribute('aria-expanded', 'true');
     setTimeout(() => input && input.focus(), 50);
     document.body.style.overflow = 'hidden';
   }
   function closeSearch() {
     overlay.classList.remove('open');
-    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
   }
-
   btn.addEventListener('click', openSearch);
   if (closeBtn) closeBtn.addEventListener('click', closeSearch);
   overlay.addEventListener('click', e => { if (e.target === overlay) closeSearch(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
-  if (input) {
-    input.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && input.value.trim()) {
-        const q = encodeURIComponent(input.value.trim());
-        window.location.href = `https://www.google.com/search?q=site%3Atufutfemmx.com+${q}`;
-      }
-    });
-  }
-})();
-
-/* ── SOFASCORE WIDGET ───────────────────────────────── */
-(function() {
-  const { tournamentId, seasonId, widgetType } = CFG.sofascore;
-  if (tournamentId === 'FIND_IN_URL') return; // not configured yet
-  const iframe = document.getElementById('sofascore-iframe');
-  if (!iframe) return;
-  const url = `https://widgets.sofascore.com/embed/tournament/${tournamentId}/season/${seasonId}/${widgetType}?widgetTitle=Liga%20MX%20Femenil&showMore=true&showFirstToScore=false`;
-  iframe.src = url;
-  iframe.style.minHeight = '400px';
-})();
-
-/* ── FETCH HELPERS ──────────────────────────────────── */
-async function fetchNews() {
-  const articles = [];
-  const seen = new Set();
-
-  const fetchFeed = async (query) => {
-    const rssUrl = `https://news.google.com/rss/search?q=${query}&hl=es-MX&gl=MX&ceid=MX:es`;
-    let xml;
-
-    if (CFG.backend.url !== null) {
-      // use backend proxy
-      const base = CFG.backend.url || '';
-      const res  = await fetch(`${base}/api/news?q=${encodeURIComponent(query)}`);
-      if (!res.ok) throw new Error(`Backend error ${res.status}`);
-      return await res.json();
-    } else {
-      // standalone: CORS proxy
-      const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`;
-      const res = await fetch(proxyUrl, { signal: AbortSignal.timeout(8000) });
-      if (!res.ok) throw new Error(`Proxy error ${res.status}`);
-      const data = await res.json();
-      xml = data.contents;
-    }
-
-    // parse XML
-    const parsed = [];
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(xml, 'text/xml');
-    const items = doc.querySelectorAll('item');
-    items.forEach(item => {
-      const title  = item.querySelector('title')?.textContent?.trim() || '';
-      const link   = item.querySelector('link')?.textContent?.trim() || '#';
-      const pubDate = item.querySelector('pubDate')?.textContent?.trim() || '';
-      const source = item.querySelector('source')?.textContent?.trim() || 'Fuente';
-      if (title && !seen.has(title)) {
-        seen.add(title);
-        parsed.push({ title, link, pubDate, source });
-      }
-    });
-    return parsed;
-  };
-
-  const results = await Promise.allSettled(CFG.news.feeds.map(fetchFeed));
-  results.forEach(r => {
-    if (r.status === 'fulfilled') {
-      r.value.forEach(a => {
-        if (!seen.has(a.title)) {
-          seen.add(a.title);
-          articles.push(a);
-        }
-      });
+  if (input) input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && input.value.trim()) {
+      const q = encodeURIComponent(input.value.trim() + ' futbol femenil');
+      window.open(`https://news.google.com/search?q=${q}&hl=es-419&gl=MX&ceid=MX%3Aes-419`, '_blank', 'noopener');
     }
   });
+})();
 
-  return articles
-    .sort((a,b) => new Date(b.pubDate) - new Date(a.pubDate))
-    .slice(0, CFG.news.maxArticles);
+/* ── NOTICIAS ───────────────────────────────────────── */
+function renderHero(a, minis) {
+  if (a) {
+    $('hero-title').textContent = a.title;
+    $('hero-excerpt').textContent = a.source ? `Fuente: ${a.source}` : '';
+    $('hero-date').textContent = relativeTime(a.pubDate);
+    $('hero-cat').textContent = a.cat;
+    $('hero-cta').href = safeUrl(a.link);
+  }
+  minis.forEach((m, i) => {
+    const el = $(`hero-mini-${i + 1}`);
+    if (!el || !m) return;
+    el.href = safeUrl(m.link);
+    el.querySelector('.hero-mini-cat').textContent = m.cat;
+    el.querySelector('.hero-mini-title').textContent = m.title;
+  });
 }
 
-async function fetchVideos() {
-  if (CFG.backend.url === null) return null; // no videos in standalone mode
-  const base = CFG.backend.url || '';
-  try {
-    const res = await fetch(`${base}/api/videos`, { signal: AbortSignal.timeout(8000) });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch { return null; }
-}
-
-/* ── RENDER ARTICLES ────────────────────────────────── */
 function renderArticles(articles) {
-  const list = document.getElementById('article-list');
+  const list = $('article-list');
   if (!list) return;
-
-  if (!articles || articles.length === 0) {
-    list.innerHTML = '<div class="articles-error">No se pudieron cargar las noticias. <a href="#" onclick="loadNews();return false">Reintentar</a></div>';
+  if (!articles.length) {
+    list.innerHTML = '<div class="articles-error">No hay noticias disponibles en este momento.</div>';
     return;
   }
-
   list.innerHTML = articles.map((a, i) => {
-    const gradient = GRADIENT_COLORS[i % GRADIENT_COLORS.length];
-    const src = sanitizeText(a.source || 'Fuente');
-    const abbr = src.split(' ').map(w=>w[0]).join('').slice(0,3).toUpperCase();
-    const when = relativeTime(a.pubDate);
-    const title = sanitizeText(a.title);
-    const safeLink = a.link && a.link.startsWith('http') ? a.link : '#';
+    const src = esc(a.source || 'Fuente');
+    const abbr = esc((a.source || 'F').split(/\s+/).map(w => w[0]).join('').slice(0, 3).toUpperCase());
     return `
       <article class="article-item">
         <div class="article-thumb">
-          <div class="article-thumb-gradient" style="background:${gradient}">
+          <div class="article-thumb-gradient" style="background:${GRADIENT_COLORS[i % GRADIENT_COLORS.length]}">
             <span>${abbr}</span>
           </div>
         </div>
         <div>
           <div class="article-meta">
             <span class="article-source">${src}</span>
-            <span class="article-time">${when}</span>
+            <span class="article-time">${relativeTime(a.pubDate)}</span>
           </div>
-          <a href="${safeLink}" class="article-title" target="_blank" rel="noopener noreferrer">
-            ${title}
-          </a>
+          <a href="${safeUrl(a.link)}" class="article-title" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a>
         </div>
       </article>`;
   }).join('');
 }
 
 function renderSidebarNews(articles) {
-  const el = document.getElementById('sidebar-news');
-  if (!el || !articles || articles.length === 0) return;
-  el.innerHTML = articles.slice(0,6).map(a => {
-    const title = sanitizeText(a.title);
-    const when  = relativeTime(a.pubDate);
-    const src   = sanitizeText(a.source || '');
-    const link  = a.link && a.link.startsWith('http') ? a.link : '#';
+  const el = $('sidebar-news');
+  if (!el || !articles.length) return;
+  el.innerHTML = articles.slice(0, 6).map(a => {
+    const src = esc(a.source || ''), when = relativeTime(a.pubDate);
     return `
       <li class="sidebar-news-item">
-        <a href="${link}" class="sidebar-news-title" target="_blank" rel="noopener noreferrer">${title}</a>
+        <a href="${safeUrl(a.link)}" class="sidebar-news-title" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a>
         <div class="sidebar-news-meta">${src}${src && when ? ' · ' : ''}${when}</div>
       </li>`;
   }).join('');
 }
 
-function renderVideos(videos) {
-  const grid = document.getElementById('videos-grid');
-  if (!grid || !videos || !videos.length) return;
-  grid.innerHTML = videos.slice(0,3).map(v => {
-    const title = sanitizeText(v.title || '');
-    const thumb = v.thumbnail || '';
-    const views = v.views ? `${Number(v.views).toLocaleString('es-MX')} vistas · ` : '';
-    const when  = relativeTime(v.publishedAt);
-    const videoId = v.videoId || '';
-    const link = videoId ? `https://www.youtube.com/watch?v=${videoId}` : '#';
-    return `
+function cardMeta(a) {
+  return `${esc(a.source || '')}${a.source ? ' · ' : ''}${relativeTime(a.pubDate)}`;
+}
+
+function renderLiga(items) {
+  const el = $('liga-grid');
+  if (!el) return;
+  el.innerHTML = items.map(a => `
+      <article class="liga-card">
+        <a class="card-link" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">
+          <div class="liga-card-body">
+            <div class="liga-card-cat">Liga MX Femenil</div>
+            <div class="liga-card-title">${esc(a.title)}</div>
+            <div class="liga-card-date">${cardMeta(a)}</div>
+          </div>
+        </a>
+      </article>`).join('');
+}
+
+function renderSeleccion(items) {
+  const el = $('seleccion-grid');
+  if (!el || !items.length) return;
+  const [m, ...rest] = items;
+  el.innerHTML = `
+      <article class="seleccion-main">
+        <a class="card-link" href="${safeUrl(m.link)}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:flex-end;width:100%">
+          <div class="seleccion-main-body">
+            <div class="seleccion-main-cat">⚽ Selección Mexicana Femenil</div>
+            <h3 class="seleccion-main-title">${esc(m.title)}</h3>
+            <div class="seleccion-main-date">${cardMeta(m)}</div>
+          </div>
+        </a>
+      </article>
+      <div class="seleccion-secondary">${rest.slice(0, 3).map(a => `
+        <article class="seleccion-card">
+          <a class="card-link" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">
+            <div class="seleccion-card-body">
+              <div class="seleccion-card-cat">${cardMeta(a)}</div>
+              <h3 class="seleccion-card-title">${esc(a.title)}</h3>
+            </div>
+          </a>
+        </article>`).join('')}
+      </div>`;
+}
+
+function renderIntl(items) {
+  const el = $('intl-grid');
+  if (!el) return;
+  el.innerHTML = items.map(a => `
+      <article class="tennis-card">
+        <a class="card-link" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">
+          <div class="tennis-card-body">
+            <div class="tennis-card-cat">🌍 Fútbol femenil</div>
+            <div class="tennis-card-title">${esc(a.title)}</div>
+            <div class="tennis-card-date">${cardMeta(a)}</div>
+          </div>
+        </a>
+      </article>`).join('');
+}
+
+function updateTicker(articles) {
+  const track = $('ticker-track');
+  if (!track || !articles.length) return;
+  const items = articles.slice(0, 8).map(a => `<span class="ticker-item">${esc(a.title)}</span>`);
+  track.innerHTML = [...items, ...items].join('');
+}
+
+async function loadNews() {
+  const loadingEl = $('articles-loading');
+  try {
+    const d = await getJSON('news.json');
+    const tag = (arr, cat) => (arr || []).map(a => Object.assign({ cat }, a));
+    const liga = tag(d.liga, 'Liga MX Femenil');
+    const sel = tag(d.seleccion, 'Selección Nacional');
+    const gen = tag(d.general, 'Fútbol femenil');
+    const intl = tag(d.internacional, 'Internacional');
+    const byDate = (a, b) => new Date(b.pubDate) - new Date(a.pubDate);
+    const all = [...liga, ...sel, ...gen].sort(byDate);
+
+    // Cada nota aparece una sola vez en la página.
+    const used = new Set();
+    const take = (arr, n) => {
+      const out = [];
+      for (const a of arr) {
+        if (out.length >= n) break;
+        if (used.has(a.link)) continue;
+        used.add(a.link); out.push(a);
+      }
+      return out;
+    };
+    const top = take(all, 3);
+    const ligaItems = take(liga, 4);
+    const selItems = take(sel, 4);
+    const intlItems = take(intl, 3);
+    const rest = take(all, CFG.maxArticles);
+
+    if (loadingEl) loadingEl.remove();
+    renderHero(top[0], top.slice(1));
+    renderLiga(ligaItems);
+    renderSeleccion(selItems);
+    renderIntl(intlItems);
+    renderArticles(rest);
+    renderSidebarNews(all);
+    updateTicker(all);
+    stamp.news = d.updatedAt; renderStamp();
+  } catch (err) {
+    console.warn('[TFF] noticias:', err.message);
+    if (loadingEl) loadingEl.innerHTML = '<span style="font-size:12px;color:var(--text-3)">No se pudieron cargar las noticias. <a href="#" onclick="loadNews();return false">Reintentar</a></span>';
+  }
+}
+
+/* ── PARTIDOS Y TABLA ───────────────────────────────── */
+let SCORES = { events: [], table: [], season: '' };
+
+function isFinished(e) { return /^(FT|AET|PEN|Match Finished|AP)$/i.test(e.status) || (e.hs != null && e.as != null && Date.now() - new Date(e.ts) > CFG.live.windowMs); }
+function inWindow(e) {
+  const t = new Date(e.ts).getTime(), now = Date.now();
+  return now >= t && now <= t + CFG.live.windowMs && !/^(FT|AET|PEN|Match Finished|AP)$/i.test(e.status);
+}
+function badge(url, name) {
+  return /^https:\/\//.test(url || '') ? `<img src="${esc(url)}/tiny" alt="" loading="lazy" onerror="this.remove()">` : '';
+}
+function midHTML(e, cls) {
+  if (e.hs != null && e.as != null) return `<div class="${cls}">${e.hs} <span>–</span> ${e.as}</div>`;
+  return `<div class="${cls} pending">${fmt(e.ts, { hour: '2-digit', minute: '2-digit', hour12: false })}</div>`;
+}
+function whenLabel(e) {
+  if (inWindow(e)) return 'En juego';
+  const day = fmt(e.ts, { weekday: 'short', day: 'numeric', month: 'short' });
+  return isFinished(e) ? `Final · ${day}` : day;
+}
+
+function renderScores() {
+  const ev = SCORES.events || [];
+  const now = Date.now();
+  const past = ev.filter(e => isFinished(e)).sort((a, b) => new Date(b.ts) - new Date(a.ts));
+  const next = ev.filter(e => !isFinished(e) && new Date(e.ts).getTime() + CFG.live.windowMs >= now)
+    .sort((a, b) => new Date(a.ts) - new Date(b.ts));
+  const live = next.filter(inWindow);
+
+  // Tarjeta de la portada: en juego, luego próximos, luego últimos resultados.
+  const card = $('score-matches');
+  if (card) {
+    const pick = [...next.slice(0, 2), ...past.slice(0, 2)].slice(0, 3);
+    card.innerHTML = pick.length ? pick.map(e => `
+          <div class="score-match">
+            <div class="score-team">${badge(e.homeBadge)}<span class="score-team-name">${esc(shortTeam(e.home))}</span></div>
+            <div>
+              ${midHTML(e, 'score-vs')}
+              <div class="score-time">${esc(whenLabel(e))}</div>
+            </div>
+            <div class="score-team">${badge(e.awayBadge)}<span class="score-team-name">${esc(shortTeam(e.away))}</span></div>
+          </div>`).join('') : '<div class="score-empty">Sin partidos en la ventana de consulta.</div>';
+  }
+  if ($('live-badge')) $('live-badge').style.display = live.length ? '' : 'none';
+
+  // Agenda lateral
+  const row = e => `
+          <div class="ag-row">
+            <div class="ag-team">${badge(e.homeBadge)}<span>${esc(shortTeam(e.home))}</span></div>
+            <div class="ag-mid">
+              ${midHTML(e, 'ag-score')}
+              <div class="ag-when">${esc(whenLabel(e))}</div>
+            </div>
+            <div class="ag-team away">${badge(e.awayBadge)}<span>${esc(shortTeam(e.away))}</span></div>
+          </div>`;
+  const ag = $('agenda-body');
+  if (ag) {
+    let h = '';
+    if (next.length) h += `<div class="ag-group">Próximos partidos</div>${next.slice(0, 6).map(row).join('')}`;
+    if (past.length) h += `<div class="ag-group">Últimos resultados</div>${past.slice(0, 6).map(row).join('')}`;
+    if (!h) h = '<div class="agenda-empty">Sin partidos en la ventana de consulta.</div>';
+    h += '<div class="ag-note">Horarios en tiempo del centro de México. El marcador se actualiza al terminar el partido.</div>';
+    ag.innerHTML = h;
+  }
+
+  // Tabla
+  const tb = $('tabla-body');
+  if (tb) {
+    const t = SCORES.table || [];
+    tb.innerHTML = t.length ? `
+          <table class="tb">
+            <thead><tr><th>#</th><th>Equipo</th><th>JJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>Pts</th></tr></thead>
+            <tbody>${t.map(r => `
+              <tr><td>${r.rank}</td><td><div class="tb-team">${badge(r.badge)}<span>${esc(shortTeam(r.team))}</span></div></td>
+              <td>${r.played}</td><td>${r.won}</td><td>${r.drawn}</td><td>${r.lost}</td><td>${r.gf - r.ga > 0 ? '+' : ''}${r.gf - r.ga}</td><td>${r.pts}</td></tr>`).join('')}
+            </tbody>
+          </table>
+          <div class="ag-note">Temporada ${esc(SCORES.season)}. La fuente gratuita entrega solo los primeros ${t.length} lugares.</div>`
+      : '<div class="agenda-empty">Tabla no disponible por ahora.</div>';
+  }
+}
+
+async function loadScores() {
+  try {
+    SCORES = await getJSON('scores.json');
+    renderScores();
+    stamp.scores = SCORES.updatedAt; renderStamp();
+    liveTick();
+  } catch (err) {
+    console.warn('[TFF] partidos:', err.message);
+    ['score-matches', 'agenda-body', 'tabla-body'].forEach(id => {
+      if ($(id)) $(id).innerHTML = '<div class="agenda-empty">No se pudieron cargar los datos.</div>';
+    });
+  }
+}
+
+/* Consulta directa a la fuente solo cuando hay un partido en su ventana de juego. */
+let liveBusy = false;
+async function liveTick() {
+  const live = (SCORES.events || []).filter(inWindow);
+  if (!live.length || liveBusy) return;
+  liveBusy = true;
+  try {
+    const days = [...new Set(live.map(e => e.ts.slice(0, 10)))].slice(0, 2);
+    for (const d of days) {
+      const res = await fetch(`${CFG.live.url}?d=${d}&l=${CFG.live.league}`, { signal: AbortSignal.timeout(8000) });
+      if (!res.ok) continue;
+      const data = await res.json();
+      (data.events || []).forEach(x => {
+        const e = SCORES.events.find(y => y.id === x.idEvent);
+        if (!e) return;
+        const n = v => (v == null || v === '' || isNaN(+v) ? null : +v);
+        e.hs = n(x.intHomeScore); e.as = n(x.intAwayScore);
+        if (x.strStatus) e.status = x.strStatus;
+      });
+    }
+    renderScores();
+  } catch (err) {
+    console.warn('[TFF] marcador directo:', err.message);
+  } finally { liveBusy = false; }
+}
+
+/* ── VIDEOS ─────────────────────────────────────────── */
+function ytThumb(v) {
+  return /^[A-Za-z0-9_-]{11}$/.test(v.videoId || '') ? `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg` : '';
+}
+function renderVideos(d) {
+  const own = d.own || [], liga = d.liga || [];
+  const grid = $('videos-grid');
+  const list = [...own.slice(0, 3), ...liga.slice(0, 3)];
+  if (grid) {
+    grid.innerHTML = list.length ? list.map(v => {
+      const thumb = ytThumb(v);
+      if (!thumb) return '';
+      const views = v.views != null ? `${Number(v.views).toLocaleString('es-MX')} vistas · ` : '';
+      return `
       <article class="video-card">
-        <a href="${link}" target="_blank" rel="noopener noreferrer" class="video-card-thumb">
-          ${thumb ? `<img src="${thumb}" alt="${title}" loading="lazy">` : `<svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z" fill="white"/></svg>`}
+        <a href="https://www.youtube.com/watch?v=${v.videoId}" target="_blank" rel="noopener noreferrer" class="video-card-thumb">
+          <img src="${thumb}" alt="" loading="lazy">
           <div class="video-play-btn"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="rgba(0,0,0,.5)"/><path d="M24 20l20 10-20 10z" fill="white"/></svg></div>
         </a>
         <div class="video-card-body">
-          <div class="video-card-title">${title}</div>
-          <div class="video-card-meta">${views}${when}</div>
+          <div class="video-card-channel">${esc(v.channel)}</div>
+          <div class="video-card-title">${esc(v.title)}</div>
+          <div class="video-card-meta">${views}${relativeTime(v.publishedAt)}</div>
         </div>
       </article>`;
-  }).join('');
-}
-
-/* ── TICKER ─────────────────────────────────────────── */
-function updateTicker(articles) {
-  if (!articles || articles.length === 0) return;
-  const track = document.getElementById('ticker-track');
-  if (!track) return;
-  const items = articles.slice(0, 8).map(a => {
-    const safe = document.createElement('span');
-    safe.textContent = a.title;
-    return `<span class="ticker-item">${safe.innerHTML}</span>`;
-  });
-  const doubled = [...items, ...items].join('');
-  track.innerHTML = doubled;
-}
-
-/* ── LOAD DATA ──────────────────────────────────────── */
-async function loadNews() {
-  const loadingEl = document.getElementById('articles-loading');
-  try {
-    const articles = await fetchNews();
-    if (loadingEl) loadingEl.remove();
-    renderArticles(articles);
-    renderSidebarNews(articles);
-    updateTicker(articles);
-  } catch(err) {
-    console.warn('[TFF] News load error:', err.message);
-    if (loadingEl) {
-      loadingEl.innerHTML = '<span style="font-size:12px;color:var(--text-3)">Error cargando noticias. <a href="#" onclick="loadNews();return false">Reintentar</a></span>';
-    }
+    }).join('') : '<div class="agenda-empty">Sin videos disponibles por ahora.</div>';
+  }
+  // Tarjeta de YouTube en Redes: último video del canal propio.
+  const v = own[0];
+  if (v && ytThumb(v) && $('social-yt')) {
+    $('social-yt').href = `https://www.youtube.com/watch?v=${v.videoId}`;
+    $('social-yt-thumb').innerHTML = `<img src="${ytThumb(v)}" alt="" loading="lazy">`;
+    $('social-yt-text').textContent = v.title;
+    const views = v.views != null ? `▶ ${Number(v.views).toLocaleString('es-MX')} vistas` : 'Último video';
+    $('social-yt-meta').innerHTML = `<span>${views}</span><span>${relativeTime(v.publishedAt)}</span>`;
   }
 }
-
 async function loadVideos() {
   try {
-    const videos = await fetchVideos();
-    if (videos) renderVideos(videos);
-  } catch(err) {
-    console.warn('[TFF] Videos load error:', err.message);
+    const d = await getJSON('videos.json');
+    renderVideos(d);
+    stamp.videos = d.updatedAt; renderStamp();
+  } catch (err) {
+    console.warn('[TFF] videos:', err.message);
+    if ($('videos-grid')) $('videos-grid').innerHTML = '<div class="agenda-empty">No se pudieron cargar los videos.</div>';
   }
 }
 
-/* ── NEWSLETTER FORM ────────────────────────────────── */
-(function() {
-  const form  = document.getElementById('newsletter-form');
-  const email = document.getElementById('nl-email');
-  const conf  = document.getElementById('nl-confirm');
-  const errEl = document.getElementById('nl-error');
+/* ── SELLO DE ACTUALIZACIÓN ─────────────────────────── */
+const stamp = {};
+function renderStamp() {
+  const el = $('data-stamp');
+  if (!el) return;
+  const t = Object.values(stamp).filter(Boolean).sort().pop();
+  if (!t) return;
+  el.textContent = `Noticias: Google News · Partidos y tabla: TheSportsDB · Videos: YouTube · Datos de ${fmt(t, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false })} h`;
+}
 
-  if (!form) return;
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (errEl) errEl.style.display = 'none';
-
-    const val = email ? email.value.trim() : '';
-    if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-      if (errEl) { errEl.textContent = 'Por favor ingresa un correo válido.'; errEl.style.display = 'block'; }
-      return;
-    }
-
-    // In production: POST to backend /api/subscribe
-    // For now: client-side confirmation
-    console.info('[TFF] Newsletter subscription:', val);
-    form.style.display = 'none';
-    if (conf) conf.style.display = 'block';
-  });
-})();
-
-/* ── SMOOTH NAV HIGHLIGHT ───────────────────────────── */
-(function() {
-  const sections = ['liga','seleccion','noticias','multimedia','podcast'];
+/* ── NAV ACTIVA ─────────────────────────────────────── */
+(function () {
+  const sections = ['redes', 'noticias', 'liga', 'seleccion', 'multimedia'];
   const links = document.querySelectorAll('.nav-links a');
   const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        links.forEach(l => {
-          l.classList.toggle('active', l.getAttribute('href') === `#${id}`);
-        });
-      }
+      if (!entry.isIntersecting) return;
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
     });
   }, { threshold: 0.25 });
-
-  sections.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) obs.observe(el);
-  });
+  sections.forEach(id => { const el = $(id); if (el) obs.observe(el); });
 })();
 
-/* ── INIT ───────────────────────────────────────────── */
+/* ── INICIO ─────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
-  loadNews();
-  loadVideos();
-
-  // Auto-refresh news
-  setInterval(loadNews, CFG.refresh.news);
-  setInterval(loadVideos, CFG.refresh.videos);
+  loadNews(); loadScores(); loadVideos();
+  setInterval(() => { loadNews(); loadScores(); loadVideos(); }, CFG.refresh);
+  setInterval(liveTick, CFG.live.every);
 });
 </script>
 </body>
