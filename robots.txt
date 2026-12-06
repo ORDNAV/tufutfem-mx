@@ -4,7 +4,7 @@ Disallow: /api/
 Disallow: /health
 
 # Sitemap
-Sitemap: https://tufutfemmx.com/sitemap.xml
+Sitemap: https://ordnav.github.io/tufutfem-mx/sitemap.xml
 
 # Crawl delay (be kind to search engines)
 Crawl-delay: 10

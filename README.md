@@ -11,6 +11,11 @@ standings, news and video, served by a small hardened Node/Express backend behin
 - **External APIs:** API-Football (scores/standings), YouTube Data API v3 (videos)
 - **Infra:** Docker + docker-compose, Caddy reverse proxy (automatic HTTPS)
 
+## Tests
+```bash
+tests/run.sh    # data script (unittest, offline) + page logic, desk-check and stress tests (headless Chrome)
+```
+
 ## Run locally
 ```bash
 cd backend

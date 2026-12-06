@@ -9,9 +9,14 @@
 <meta property="og:description" content="Noticias, resultados y multimedia de la Liga MX Femenil y la Selección Nacional.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://ordnav.github.io/tufutfem-mx/">
+<link rel="canonical" href="https://ordnav.github.io/tufutfem-mx/">
+<meta name="theme-color" content="#091550">
 <title>TuFutFem MX — Fútbol Femenil Mexicano</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://r2.thesportsdb.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* ─── TOKENS ─────────────────────────────────────────── */
@@ -44,11 +49,9 @@ button{cursor:pointer;border:none;background:none;font:inherit}
 .container{max-width:1200px;margin:0 auto;padding:0 16px}
 .tag{display:inline-block;font-family:var(--fu);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:var(--pink);color:#fff}
 .tag.cyan{background:var(--cyan);color:var(--navy)}
-.tag.navy{background:var(--navy);color:#fff}
 .badge-live{display:inline-flex;align-items:center;gap:5px;font-family:var(--fu);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--pink)}
 .badge-live::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--pink);animation:pulse 1.2s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 
 /* ─── TOP BAR ────────────────────────────────────────── */
 .topbar{background:var(--navy);color:#fff;font-family:var(--fu);font-size:12px;font-weight:600;letter-spacing:.04em;padding:6px 0}
@@ -168,7 +171,6 @@ nav{position:sticky;top:0;z-index:100;background:var(--navy);border-bottom:2px s
 .article-time{font-family:var(--fu);font-size:10px;color:var(--text-3)}
 .article-title{font-family:var(--fu);font-size:16px;font-weight:700;line-height:1.3;color:var(--text);transition:color .2s}
 .article-item:hover .article-title{color:var(--pink)}
-.article-excerpt{font-size:12.5px;color:var(--text-2);line-height:1.5;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;overflow:hidden}
 #articles-loading{text-align:center;padding:32px;color:var(--text-3);font-family:var(--fu)}
 .articles-error{text-align:center;padding:24px;color:var(--text-3);font-size:13px;font-family:var(--fu)}
 
@@ -178,31 +180,18 @@ nav{position:sticky;top:0;z-index:100;background:var(--navy);border-bottom:2px s
 .sidebar-block-header{background:var(--navy);padding:12px 16px;font-family:var(--fh);font-size:16px;letter-spacing:.04em;color:#fff}
 .sidebar-block-header span{color:var(--cyan)}
 .sidebar-block-body{padding:14px 16px}
-.sidebar-scores-iframe{width:100%;border:none;min-height:340px;display:block}
 .sidebar-news{display:flex;flex-direction:column;gap:0}
 .sidebar-news-item{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-bottom:1px solid var(--rule)}
 .sidebar-news-item:last-child{border-bottom:none;padding-bottom:0}
 .sidebar-news-title{font-size:13px;font-weight:700;color:var(--text);line-height:1.35;transition:color .2s}
 .sidebar-news-item:hover .sidebar-news-title{color:var(--pink)}
 .sidebar-news-meta{font-family:var(--fu);font-size:10px;color:var(--text-3)}
-.podcast-block{display:flex;flex-direction:column;gap:10px}
-.podcast-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule)}
-.podcast-item:last-child{border-bottom:none}
-.podcast-play{width:34px;height:34px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s;cursor:pointer}
-.podcast-play:hover{background:var(--pink-2)}
-.podcast-play svg{width:12px;height:12px;fill:#fff;margin-left:2px}
-.podcast-info{flex:1;min-width:0}
-.podcast-title{font-size:12.5px;font-weight:700;color:var(--text);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.podcast-dur{font-family:var(--fu);font-size:10px;color:var(--text-3);margin-top:2px}
 
 /* ─── LIGA MX STRIP ──────────────────────────────────── */
 .liga-strip{background:var(--navy);padding:32px 0}
 .liga-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .liga-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);overflow:hidden;transition:background .2s,transform .2s}
 .liga-card:hover{background:rgba(255,255,255,.08);transform:translateY(-3px)}
-.liga-card-img{aspect-ratio:16/10;background:linear-gradient(135deg,#0a1860 0%,#1c2c90 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.liga-card-img img{width:100%;height:100%;object-fit:cover;opacity:.8}
-.liga-card-img svg{width:50px;height:50px;opacity:.15;fill:var(--cyan)}
 .liga-card-body{padding:14px}
 .liga-card-cat{font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan);margin-bottom:5px}
 .liga-card-title{font-family:var(--fh);font-size:17px;line-height:1.15;color:#fff;letter-spacing:.01em}
@@ -220,8 +209,6 @@ nav{position:sticky;top:0;z-index:100;background:var(--navy);border-bottom:2px s
 .seleccion-secondary{display:flex;flex-direction:column;gap:14px}
 .seleccion-card{border-radius:var(--r);overflow:hidden;border:1px solid var(--rule);background:#fff;display:flex;flex-direction:column;flex:1;transition:box-shadow .2s}
 .seleccion-card:hover{box-shadow:0 6px 20px rgba(7,15,48,.1)}
-.seleccion-card-img{aspect-ratio:16/8;background:linear-gradient(135deg,var(--navy-2) 0%,#1a2c8a 100%);display:flex;align-items:center;justify-content:center}
-.seleccion-card-img svg{width:36px;height:36px;opacity:.2;fill:var(--navy)}
 .seleccion-card-body{padding:12px}
 .seleccion-card-cat{font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--pink);margin-bottom:4px}
 .seleccion-card-title{font-family:var(--fu);font-size:14px;font-weight:700;line-height:1.3;color:var(--text)}
@@ -232,25 +219,12 @@ nav{position:sticky;top:0;z-index:100;background:var(--navy);border-bottom:2px s
 .tennis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .tennis-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);overflow:hidden;transition:background .2s,transform .2s}
 .tennis-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
-.tennis-card-img{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a1a5c 0%,#0f2570 100%)}
-.tennis-card-img svg{width:52px;height:52px;opacity:.18;fill:var(--cyan)}
 .tennis-card-body{padding:14px}
 .tennis-card-cat{font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan);margin-bottom:5px}
 .tennis-card-title{font-family:var(--fh);font-size:17px;line-height:1.15;color:#fff}
 .tennis-card-date{font-family:var(--fu);font-size:10px;color:var(--text-3);margin-top:6px}
 
 /* ─── NEWSLETTER ─────────────────────────────────────── */
-.newsletter{background:var(--pink);padding:40px 0}
-.newsletter-inner{display:flex;align-items:center;gap:32px}
-.newsletter-copy{flex:1}
-.newsletter-eyebrow{font-family:var(--fu);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:4px}
-.newsletter-title{font-family:var(--fh);font-size:clamp(24px,3vw,36px);letter-spacing:.02em;color:#fff}
-.newsletter-form{display:flex;gap:0;flex:1;max-width:440px}
-.newsletter-input{flex:1;padding:13px 16px;border:none;border-radius:var(--r) 0 0 var(--r);font-family:var(--fb);font-size:14px;outline:none;color:var(--text)}
-.newsletter-input::placeholder{color:var(--text-3)}
-.newsletter-btn{background:var(--navy);color:#fff;padding:13px 22px;border-radius:0 var(--r) var(--r) 0;font-family:var(--fu);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:background .2s;white-space:nowrap}
-.newsletter-btn:hover{background:var(--navy-2)}
-.newsletter-confirm{display:none;color:#fff;font-family:var(--fu);font-size:13px;font-weight:600;padding:13px 0}
 
 /* ─── VIDEOS ─────────────────────────────────────────── */
 .videos{background:var(--bg);padding:32px 0}
@@ -295,8 +269,6 @@ footer{background:var(--navy);color:rgba(255,255,255,.65);padding:40px 0 24px}
   .social-grid{grid-template-columns:repeat(2,1fr)}
   .liga-grid{grid-template-columns:repeat(2,1fr)}
   .seleccion-grid{grid-template-columns:1fr}
-  .newsletter-inner{flex-direction:column;align-items:flex-start;gap:16px}
-  .newsletter-form{width:100%;max-width:none}
   .videos-grid{grid-template-columns:repeat(2,1fr)}
   .tennis-grid{grid-template-columns:1fr 1fr}
 }
@@ -336,6 +308,20 @@ a.social-link{display:block}
 .video-card-thumb img,.social-card-thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .footer-bottom #data-stamp{text-align:right}
 .hero-lead .hero-img{display:none}
+[hidden]{display:none!important}
+.hero-lead{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero-mini{aspect-ratio:auto;min-height:104px}
+.social-card-thumb{aspect-ratio:16/9}
+.video-card-thumb img,.social-card-thumb img{height:100%}
+@media(max-width:600px){
+  .social-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .social-card-header{flex-wrap:wrap;gap:4px;padding:10px}
+  .social-card-body{padding:10px}
+  .hero-mini{min-width:100%}
+  .footer-bottom{flex-direction:column;gap:8px;align-items:flex-start}
+  .footer-bottom #data-stamp{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none!important}*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -688,31 +674,122 @@ const CFG = {
     windowMs: 150 * 60 * 1000          // inicio .. inicio + 2 h 30
   },
   tz: 'America/Mexico_City',
-  maxArticles: 12
+  maxArticles: 12,
+  maxRows: 6                           // partidos por grupo en la agenda
 };
 
-/* ── UTILS ──────────────────────────────────────────── */
-function esc(str) {
-  const d = document.createElement('div');
-  d.textContent = str == null ? '' : String(str);
-  return d.innerHTML.replace(/"/g, '&quot;');
+/* ── UTILIDADES (sin DOM de página; se prueban en tests/browser.html) ── */
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' };
+/* Solo texto o número llega a la página; cualquier otra cosa se trata como vacío. */
+function txt(v) { return typeof v === 'string' ? v : (typeof v === 'number' && Number.isFinite(v) ? String(v) : ''); }
+function esc(v) { return txt(v).replace(/[&<>"'`]/g, c => ESC[c]); }
+function safeUrl(u) {
+  return typeof u === 'string' && /^https:\/\/[^\s"'<>`\\]+$/.test(u) ? esc(u) : '#';
 }
-function safeUrl(u) { return typeof u === 'string' && /^https:\/\//.test(u) ? esc(u) : '#'; }
+function num(v) {
+  if (v == null || v === '' || typeof v === 'boolean') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.trunc(n) : null;
+}
+function arr(v) { return Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : []; }
 function $(id) { return document.getElementById(id); }
+/* Milisegundos de una fecha; NaN si no es un texto de fecha o un número finito.
+   (new Date(null) daría 1970 y pasaría por fecha válida.) */
+function ms(v) {
+  if (typeof v === 'number') return Math.abs(v) <= 8.64e15 ? v : NaN;   // rango de Date
+  return typeof v === 'string' && v.trim() ? new Date(v).getTime() : NaN;
+}
 
-function relativeTime(dateStr) {
-  const t = new Date(dateStr).getTime();
+function relativeTime(dateStr, now) {
+  const t = ms(dateStr);
   if (isNaN(t)) return '';
-  const diff = (Date.now() - t) / 1000;
+  const diff = ((now == null ? Date.now() : now) - t) / 1000;
   if (diff < 60) return 'Ahora';
   if (diff < 3600) return `Hace ${Math.floor(diff / 60)} min`;
   if (diff < 86400) return `Hace ${Math.floor(diff / 3600)} h`;
   return `Hace ${Math.floor(diff / 86400)} d`;
 }
+const FMT = new Map();
 function fmt(dateStr, opts) {
-  return new Date(dateStr).toLocaleString('es-MX', Object.assign({ timeZone: CFG.tz }, opts));
+  const t = ms(dateStr);
+  if (isNaN(t)) return '';
+  // Crear un Intl.DateTimeFormat cuesta mucho más que usarlo: uno por juego de opciones.
+  const key = JSON.stringify(opts || {});
+  let f = FMT.get(key);
+  if (!f) { f = new Intl.DateTimeFormat('es-MX', Object.assign({ timeZone: CFG.tz }, opts)); FMT.set(key, f); }
+  return f.format(t);
 }
-function shortTeam(n) { return String(n || '').replace(/\s+Femenil$/i, ''); }
+function shortTeam(n) { return txt(n).replace(/\s+Femenil$/i, ''); }
+
+const RE_FINAL = /^(FT|AET|PEN|AP|Match Finished)$/i;
+const RE_OFF = /^(PST|POSTP|Postponed|CANC|Cancelled|ABD|Abandoned|SUSP)$/i;
+
+/* Estado de un partido en el instante `now` (ms):
+   'final'  terminó (lo dice la fuente, o pasó la ventana y hay marcador)
+   'live'   dentro de la ventana de juego y la fuente no lo da por terminado
+   'next'   aún no empieza
+   'off'    pospuesto o cancelado con fecha futura o reciente
+   'stale'  sin fecha válida, o pasó la ventana y nunca llegó marcador */
+function matchState(e, now) {
+  if (!e || typeof e !== 'object') return 'stale';
+  const t = ms(e.ts);
+  if (isNaN(t)) return 'stale';
+  const status = txt(e.status).trim();
+  const scored = num(e.hs) != null && num(e.as) != null;
+  const end = t + CFG.live.windowMs;
+  if (RE_OFF.test(status)) return now <= end ? 'off' : 'stale';
+  if (RE_FINAL.test(status)) return 'final';
+  if (now < t) return 'next';
+  if (now <= end) return 'live';
+  return scored ? 'final' : 'stale';
+}
+
+function splitMatches(events, now) {
+  const by = { final: [], live: [], next: [], off: [], stale: [] };
+  arr(events).forEach(e => by[matchState(e, now)].push(e));
+  const asc = (a, b) => ms(a.ts) - ms(b.ts);
+  return {
+    live: by.live.sort(asc),
+    next: [...by.live, ...by.next, ...by.off].sort(asc),
+    past: by.final.sort((a, b) => asc(b, a))
+  };
+}
+
+/* Reparte las notas en las secciones sin repetir ninguna. */
+function processNews(d) {
+  d = d && typeof d === 'object' ? d : {};
+  const tag = (list, cat) => arr(list)
+    .filter(a => typeof a.title === 'string' && a.title.trim() && safeUrl(a.link) !== '#')
+    .map(a => { const t = ms(a.pubDate);            // la fecha se interpreta una sola vez
+      return { title: a.title, link: a.link, pubDate: a.pubDate, cat, t: isNaN(t) ? 0 : t,
+               source: typeof a.source === 'string' ? a.source : '' }; });
+  const liga = tag(d.liga, 'Liga MX Femenil');
+  const sel = tag(d.seleccion, 'Selección Nacional');
+  const gen = tag(d.general, 'Fútbol femenil');
+  const intl = tag(d.internacional, 'Internacional');
+  const all = [...liga, ...sel, ...gen].sort((a, b) => b.t - a.t);
+
+  const used = new Set();
+  const take = (list, n) => {
+    const out = [];
+    for (const a of list) {
+      if (out.length >= n) break;
+      const key = a.link + '\n' + a.title.toLowerCase();
+      if (used.has(a.link) || used.has(key)) continue;
+      used.add(a.link); used.add(key); out.push(a);
+    }
+    return out;
+  };
+  const top = take(all, 3);
+  return {
+    top,
+    liga: take(liga, 4),
+    seleccion: take(sel, 4),
+    internacional: take(intl, 3),
+    list: take(all, CFG.maxArticles),
+    recent: all.slice(0, 8)
+  };
+}
 
 const GRADIENT_COLORS = [
   'linear-gradient(135deg,#091550,#0D1C6A)',
@@ -722,11 +799,23 @@ const GRADIENT_COLORS = [
 ];
 
 async function getJSON(name) {
-  // Un valor distinto cada minuto evita la caché del CDN sin anularla del todo.
-  const res = await fetch(`${CFG.data}${name}?t=${Math.floor(Date.now() / 60000)}`,
+  // El sufijo cambia cada 5 min: usa la caché del CDN sin quedarse con datos viejos.
+  const res = await fetch(`${CFG.data}${name}?t=${Math.floor(Date.now() / CFG.refresh)}`,
     { signal: AbortSignal.timeout(10000) });
   if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
-  return res.json();
+  const d = await res.json();
+  if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Error(`${name}: formato inesperado`);
+  return d;
+}
+function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+function setAttr(el, name, value) { if (el && el.getAttribute(name) !== value) el.setAttribute(name, value); }
+function setHTML(id, html) {
+  const el = $(id);
+  if (el && el.__html !== html) { el.innerHTML = html; el.__html = html; }
+}
+function fail(ids, msg) {
+  // El aviso de error solo sustituye a un bloque que aún no tiene datos.
+  ids.forEach(id => { const el = $(id); if (el && !el.__html) el.innerHTML = `<div class="agenda-empty">${msg}</div>`; });
 }
 
 /* ── FECHAS ─────────────────────────────────────────── */
@@ -758,41 +847,45 @@ async function getJSON(name) {
   overlay.addEventListener('click', e => { if (e.target === overlay) closeSearch(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
   if (input) input.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && input.value.trim()) {
-      const q = encodeURIComponent(input.value.trim() + ' futbol femenil');
-      window.open(`https://news.google.com/search?q=${q}&hl=es-419&gl=MX&ceid=MX%3Aes-419`, '_blank', 'noopener');
-    }
+    const q = input.value.trim().slice(0, 120);
+    if (e.key !== 'Enter' || !q) return;
+    window.open(`https://news.google.com/search?q=${encodeURIComponent(q + ' futbol femenil')}&hl=es-419&gl=MX&ceid=MX%3Aes-419`, '_blank', 'noopener');
+    closeSearch();
   });
 })();
 
 /* ── NOTICIAS ───────────────────────────────────────── */
+function cardMeta(a) {
+  const when = relativeTime(a.pubDate);
+  return `${esc(a.source)}${a.source && when ? ' · ' : ''}${when}`;
+}
+
 function renderHero(a, minis) {
   if (a) {
-    $('hero-title').textContent = a.title;
-    $('hero-excerpt').textContent = a.source ? `Fuente: ${a.source}` : '';
-    $('hero-date').textContent = relativeTime(a.pubDate);
-    $('hero-cat').textContent = a.cat;
-    $('hero-cta').href = safeUrl(a.link);
+    setText($('hero-title'), txt(a.title));
+    setText($('hero-excerpt'), a.source ? `Fuente: ${a.source}` : '');
+    setText($('hero-date'), relativeTime(a.pubDate));
+    setText($('hero-cat'), a.cat);
+    setAttr($('hero-cta'), 'href', safeUrl(a.link).replace(/&amp;/g, '&'));
   }
-  minis.forEach((m, i) => {
-    const el = $(`hero-mini-${i + 1}`);
-    if (!el || !m) return;
-    el.href = safeUrl(m.link);
-    el.querySelector('.hero-mini-cat').textContent = m.cat;
-    el.querySelector('.hero-mini-title').textContent = m.title;
+  [0, 1].forEach(i => {
+    const el = $(`hero-mini-${i + 1}`), m = minis[i];
+    if (!el) return;
+    if (el.hidden !== !m) el.hidden = !m;
+    if (!m) return;
+    setAttr(el, 'href', safeUrl(m.link).replace(/&amp;/g, '&'));
+    setText(el.querySelector('.hero-mini-cat'), m.cat);
+    setText(el.querySelector('.hero-mini-title'), txt(m.title));
   });
 }
 
 function renderArticles(articles) {
-  const list = $('article-list');
-  if (!list) return;
   if (!articles.length) {
-    list.innerHTML = '<div class="articles-error">No hay noticias disponibles en este momento.</div>';
+    setHTML('article-list', '<div class="articles-error">No hay más noticias por ahora.</div>');
     return;
   }
-  list.innerHTML = articles.map((a, i) => {
-    const src = esc(a.source || 'Fuente');
-    const abbr = esc((a.source || 'F').split(/\s+/).map(w => w[0]).join('').slice(0, 3).toUpperCase());
+  setHTML('article-list', articles.map((a, i) => {
+    const abbr = esc((a.source || 'F').split(/\s+/).map(w => w.charAt(0)).join('').slice(0, 3).toUpperCase());
     return `
       <article class="article-item">
         <div class="article-thumb">
@@ -802,36 +895,26 @@ function renderArticles(articles) {
         </div>
         <div>
           <div class="article-meta">
-            <span class="article-source">${src}</span>
+            <span class="article-source">${esc(a.source || 'Fuente')}</span>
             <span class="article-time">${relativeTime(a.pubDate)}</span>
           </div>
           <a href="${safeUrl(a.link)}" class="article-title" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a>
         </div>
       </article>`;
-  }).join('');
+  }).join(''));
 }
 
 function renderSidebarNews(articles) {
-  const el = $('sidebar-news');
-  if (!el || !articles.length) return;
-  el.innerHTML = articles.slice(0, 6).map(a => {
-    const src = esc(a.source || ''), when = relativeTime(a.pubDate);
-    return `
+  if (!articles.length) return;
+  setHTML('sidebar-news', articles.slice(0, 6).map(a => `
       <li class="sidebar-news-item">
         <a href="${safeUrl(a.link)}" class="sidebar-news-title" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a>
-        <div class="sidebar-news-meta">${src}${src && when ? ' · ' : ''}${when}</div>
-      </li>`;
-  }).join('');
-}
-
-function cardMeta(a) {
-  return `${esc(a.source || '')}${a.source ? ' · ' : ''}${relativeTime(a.pubDate)}`;
+        <div class="sidebar-news-meta">${cardMeta(a)}</div>
+      </li>`).join(''));
 }
 
 function renderLiga(items) {
-  const el = $('liga-grid');
-  if (!el) return;
-  el.innerHTML = items.map(a => `
+  setHTML('liga-grid', items.map(a => `
       <article class="liga-card">
         <a class="card-link" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">
           <div class="liga-card-body">
@@ -840,14 +923,13 @@ function renderLiga(items) {
             <div class="liga-card-date">${cardMeta(a)}</div>
           </div>
         </a>
-      </article>`).join('');
+      </article>`).join(''));
 }
 
 function renderSeleccion(items) {
-  const el = $('seleccion-grid');
-  if (!el || !items.length) return;
+  if (!items.length) { setHTML('seleccion-grid', ''); return; }
   const [m, ...rest] = items;
-  el.innerHTML = `
+  setHTML('seleccion-grid', `
       <article class="seleccion-main">
         <a class="card-link" href="${safeUrl(m.link)}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:flex-end;width:100%">
           <div class="seleccion-main-body">
@@ -866,13 +948,11 @@ function renderSeleccion(items) {
             </div>
           </a>
         </article>`).join('')}
-      </div>`;
+      </div>`);
 }
 
 function renderIntl(items) {
-  const el = $('intl-grid');
-  if (!el) return;
-  el.innerHTML = items.map(a => `
+  setHTML('intl-grid', items.map(a => `
       <article class="tennis-card">
         <a class="card-link" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">
           <div class="tennis-card-body">
@@ -881,174 +961,157 @@ function renderIntl(items) {
             <div class="tennis-card-date">${cardMeta(a)}</div>
           </div>
         </a>
-      </article>`).join('');
+      </article>`).join(''));
 }
 
 function updateTicker(articles) {
-  const track = $('ticker-track');
-  if (!track || !articles.length) return;
-  const items = articles.slice(0, 8).map(a => `<span class="ticker-item">${esc(a.title)}</span>`);
-  track.innerHTML = [...items, ...items].join('');
+  if (!articles.length) return;
+  const items = articles.slice(0, 8).map(a => `<span class="ticker-item">${esc(a.title)}</span>`).join('');
+  setHTML('ticker-track', items + items);   // solo reinicia la animación si cambian los títulos
+}
+
+function renderNews(d) {
+  const n = processNews(d);
+  if (!n.top.length) throw new Error('sin notas válidas');
+  const loadingEl = $('articles-loading');
+  if (loadingEl) loadingEl.remove();
+  renderHero(n.top[0], n.top.slice(1));
+  renderLiga(n.liga);
+  renderSeleccion(n.seleccion);
+  renderIntl(n.internacional);
+  renderArticles(n.list);
+  renderSidebarNews(n.recent);
+  updateTicker(n.recent);
+  ['liga', 'seleccion', 'internacional'].forEach(id => {
+    const el = $(id), hide = !n[id].length;
+    if (el && el.hidden !== hide) el.hidden = hide;      // una sección sin notas no se muestra vacía
+  });
 }
 
 async function loadNews() {
-  const loadingEl = $('articles-loading');
   try {
     const d = await getJSON('news.json');
-    const tag = (arr, cat) => (arr || []).map(a => Object.assign({ cat }, a));
-    const liga = tag(d.liga, 'Liga MX Femenil');
-    const sel = tag(d.seleccion, 'Selección Nacional');
-    const gen = tag(d.general, 'Fútbol femenil');
-    const intl = tag(d.internacional, 'Internacional');
-    const byDate = (a, b) => new Date(b.pubDate) - new Date(a.pubDate);
-    const all = [...liga, ...sel, ...gen].sort(byDate);
-
-    // Cada nota aparece una sola vez en la página.
-    const used = new Set();
-    const take = (arr, n) => {
-      const out = [];
-      for (const a of arr) {
-        if (out.length >= n) break;
-        if (used.has(a.link)) continue;
-        used.add(a.link); out.push(a);
-      }
-      return out;
-    };
-    const top = take(all, 3);
-    const ligaItems = take(liga, 4);
-    const selItems = take(sel, 4);
-    const intlItems = take(intl, 3);
-    const rest = take(all, CFG.maxArticles);
-
-    if (loadingEl) loadingEl.remove();
-    renderHero(top[0], top.slice(1));
-    renderLiga(ligaItems);
-    renderSeleccion(selItems);
-    renderIntl(intlItems);
-    renderArticles(rest);
-    renderSidebarNews(all);
-    updateTicker(all);
+    renderNews(d);
     stamp.news = d.updatedAt; renderStamp();
   } catch (err) {
     console.warn('[TFF] noticias:', err.message);
-    if (loadingEl) loadingEl.innerHTML = '<span style="font-size:12px;color:var(--text-3)">No se pudieron cargar las noticias. <a href="#" onclick="loadNews();return false">Reintentar</a></span>';
+    const el = $('articles-loading');
+    if (el) el.innerHTML = '<span style="font-size:12px;color:var(--text-3)">No se pudieron cargar las noticias. <a href="#" onclick="loadNews();return false">Reintentar</a></span>';
   }
 }
 
 /* ── PARTIDOS Y TABLA ───────────────────────────────── */
 let SCORES = { events: [], table: [], season: '' };
 
-function isFinished(e) { return /^(FT|AET|PEN|Match Finished|AP)$/i.test(e.status) || (e.hs != null && e.as != null && Date.now() - new Date(e.ts) > CFG.live.windowMs); }
-function inWindow(e) {
-  const t = new Date(e.ts).getTime(), now = Date.now();
-  return now >= t && now <= t + CFG.live.windowMs && !/^(FT|AET|PEN|Match Finished|AP)$/i.test(e.status);
+function badge(url) {
+  return typeof url === 'string' && /^https:\/\/[\w./-]+$/.test(url)
+    ? `<img src="${url}/tiny" alt="" width="22" height="22" loading="lazy" decoding="async" onerror="this.remove()">` : '';
 }
-function badge(url, name) {
-  return /^https:\/\//.test(url || '') ? `<img src="${esc(url)}/tiny" alt="" loading="lazy" onerror="this.remove()">` : '';
-}
-function midHTML(e, cls) {
-  if (e.hs != null && e.as != null) return `<div class="${cls}">${e.hs} <span>–</span> ${e.as}</div>`;
+function midHTML(e, cls, state) {
+  const hs = num(e.hs), as = num(e.as);
+  if (hs != null && as != null) return `<div class="${cls}">${hs} <span>–</span> ${as}</div>`;
+  if (state === 'final') return `<div class="${cls} pending">Final</div>`;
   return `<div class="${cls} pending">${fmt(e.ts, { hour: '2-digit', minute: '2-digit', hour12: false })}</div>`;
 }
-function whenLabel(e) {
-  if (inWindow(e)) return 'En juego';
+function whenLabel(e, state) {
+  if (state === 'live') return 'En juego';
   const day = fmt(e.ts, { weekday: 'short', day: 'numeric', month: 'short' });
-  return isFinished(e) ? `Final · ${day}` : day;
+  if (state === 'off') return /^(CANC|Cancelled|ABD|Abandoned)$/i.test(txt(e.status)) ? `Cancelado · ${day}` : `Pospuesto · ${day}`;
+  return state === 'final' ? `Final · ${day}` : day;
 }
 
-function renderScores() {
-  const ev = SCORES.events || [];
-  const now = Date.now();
-  const past = ev.filter(e => isFinished(e)).sort((a, b) => new Date(b.ts) - new Date(a.ts));
-  const next = ev.filter(e => !isFinished(e) && new Date(e.ts).getTime() + CFG.live.windowMs >= now)
-    .sort((a, b) => new Date(a.ts) - new Date(b.ts));
-  const live = next.filter(inWindow);
+function renderScores(now) {
+  now = now == null ? Date.now() : now;
+  const { live, next, past } = splitMatches(SCORES.events, now);
+  const st = e => matchState(e, now);
 
-  // Tarjeta de la portada: en juego, luego próximos, luego últimos resultados.
-  const card = $('score-matches');
-  if (card) {
-    const pick = [...next.slice(0, 2), ...past.slice(0, 2)].slice(0, 3);
-    card.innerHTML = pick.length ? pick.map(e => `
+  // Tarjeta de la portada: en juego y próximos; se completa con los últimos resultados.
+  const pick = [...next.slice(0, 2), ...past].slice(0, 3);
+  setHTML('score-matches', pick.length ? pick.map(e => `
           <div class="score-match">
             <div class="score-team">${badge(e.homeBadge)}<span class="score-team-name">${esc(shortTeam(e.home))}</span></div>
             <div>
-              ${midHTML(e, 'score-vs')}
-              <div class="score-time">${esc(whenLabel(e))}</div>
+              ${midHTML(e, 'score-vs', st(e))}
+              <div class="score-time">${esc(whenLabel(e, st(e)))}</div>
             </div>
             <div class="score-team">${badge(e.awayBadge)}<span class="score-team-name">${esc(shortTeam(e.away))}</span></div>
-          </div>`).join('') : '<div class="score-empty">Sin partidos en la ventana de consulta.</div>';
-  }
-  if ($('live-badge')) $('live-badge').style.display = live.length ? '' : 'none';
+          </div>`).join('') : '<div class="score-empty">Sin partidos programados en estos días.</div>');
+  const lb = $('live-badge'), disp = live.length ? '' : 'none';
+  if (lb && lb.style.display !== disp) lb.style.display = disp;
 
-  // Agenda lateral
   const row = e => `
           <div class="ag-row">
             <div class="ag-team">${badge(e.homeBadge)}<span>${esc(shortTeam(e.home))}</span></div>
             <div class="ag-mid">
-              ${midHTML(e, 'ag-score')}
-              <div class="ag-when">${esc(whenLabel(e))}</div>
+              ${midHTML(e, 'ag-score', st(e))}
+              <div class="ag-when">${esc(whenLabel(e, st(e)))}</div>
             </div>
             <div class="ag-team away">${badge(e.awayBadge)}<span>${esc(shortTeam(e.away))}</span></div>
           </div>`;
-  const ag = $('agenda-body');
-  if (ag) {
-    let h = '';
-    if (next.length) h += `<div class="ag-group">Próximos partidos</div>${next.slice(0, 6).map(row).join('')}`;
-    if (past.length) h += `<div class="ag-group">Últimos resultados</div>${past.slice(0, 6).map(row).join('')}`;
-    if (!h) h = '<div class="agenda-empty">Sin partidos en la ventana de consulta.</div>';
-    h += '<div class="ag-note">Horarios en tiempo del centro de México. El marcador se actualiza al terminar el partido.</div>';
-    ag.innerHTML = h;
-  }
+  let h = '';
+  if (next.length) h += `<div class="ag-group">Próximos partidos</div>${next.slice(0, CFG.maxRows).map(row).join('')}`;
+  if (past.length) h += `<div class="ag-group">Últimos resultados</div>${past.slice(0, CFG.maxRows).map(row).join('')}`;
+  if (!h) h = '<div class="agenda-empty">Sin partidos programados en estos días.</div>';
+  h += '<div class="ag-note">Horarios en tiempo del centro de México. El marcador se actualiza al terminar el partido.</div>';
+  setHTML('agenda-body', h);
 
-  // Tabla
-  const tb = $('tabla-body');
-  if (tb) {
-    const t = SCORES.table || [];
-    tb.innerHTML = t.length ? `
+  const t = arr(SCORES.table).filter(r => num(r.rank) != null && r.team).slice(0, 30);
+  setHTML('tabla-body', t.length ? `
           <table class="tb">
             <thead><tr><th>#</th><th>Equipo</th><th>JJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>Pts</th></tr></thead>
-            <tbody>${t.map(r => `
-              <tr><td>${r.rank}</td><td><div class="tb-team">${badge(r.badge)}<span>${esc(shortTeam(r.team))}</span></div></td>
-              <td>${r.played}</td><td>${r.won}</td><td>${r.drawn}</td><td>${r.lost}</td><td>${r.gf - r.ga > 0 ? '+' : ''}${r.gf - r.ga}</td><td>${r.pts}</td></tr>`).join('')}
+            <tbody>${t.map(r => {
+              const c = k => { const n = num(r[k]); return n == null ? '–' : n; };
+              const dg = num(r.gf) != null && num(r.ga) != null ? num(r.gf) - num(r.ga) : null;
+              return `
+              <tr><td>${c('rank')}</td><td><div class="tb-team">${badge(r.badge)}<span>${esc(shortTeam(r.team))}</span></div></td>
+              <td>${c('played')}</td><td>${c('won')}</td><td>${c('drawn')}</td><td>${c('lost')}</td><td>${dg == null ? '–' : (dg > 0 ? '+' : '') + dg}</td><td>${c('pts')}</td></tr>`;
+            }).join('')}
             </tbody>
           </table>
           <div class="ag-note">Temporada ${esc(SCORES.season)}. La fuente gratuita entrega solo los primeros ${t.length} lugares.</div>`
-      : '<div class="agenda-empty">Tabla no disponible por ahora.</div>';
-  }
+    : '<div class="agenda-empty">Tabla no disponible por ahora.</div>');
 }
 
 async function loadScores() {
   try {
-    SCORES = await getJSON('scores.json');
+    const d = await getJSON('scores.json');
+    if (!Array.isArray(d.events)) throw new Error('scores.json: sin lista de partidos');
+    // Un marcador leído directo de la fuente no se pierde al releer el archivo.
+    const liveById = new Map(arr(SCORES.events).filter(e => e.__live).map(e => [e.id, e]));
+    arr(d.events).forEach(e => {
+      const l = liveById.get(e.id);
+      if (l && num(e.hs) == null) { e.hs = l.hs; e.as = l.as; e.status = l.status; e.__live = true; }
+    });
+    SCORES = d;
     renderScores();
-    stamp.scores = SCORES.updatedAt; renderStamp();
+    stamp.scores = d.updatedAt; renderStamp();
     liveTick();
   } catch (err) {
     console.warn('[TFF] partidos:', err.message);
-    ['score-matches', 'agenda-body', 'tabla-body'].forEach(id => {
-      if ($(id)) $(id).innerHTML = '<div class="agenda-empty">No se pudieron cargar los datos.</div>';
-    });
+    fail(['score-matches', 'agenda-body', 'tabla-body'], 'No se pudieron cargar los datos.');
   }
 }
 
 /* Consulta directa a la fuente solo cuando hay un partido en su ventana de juego. */
 let liveBusy = false;
 async function liveTick() {
-  const live = (SCORES.events || []).filter(inWindow);
-  if (!live.length || liveBusy) return;
+  if (liveBusy || document.hidden) return;
+  const live = splitMatches(SCORES.events, Date.now()).live;
+  if (!live.length) return;
   liveBusy = true;
   try {
-    const days = [...new Set(live.map(e => e.ts.slice(0, 10)))].slice(0, 2);
+    const days = [...new Set(live.map(e => String(e.ts).slice(0, 10)))].slice(0, 2);
     for (const d of days) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
       const res = await fetch(`${CFG.live.url}?d=${d}&l=${CFG.live.league}`, { signal: AbortSignal.timeout(8000) });
       if (!res.ok) continue;
       const data = await res.json();
-      (data.events || []).forEach(x => {
-        const e = SCORES.events.find(y => y.id === x.idEvent);
+      arr(data && data.events).forEach(x => {
+        const e = arr(SCORES.events).find(y => y.id === String(x.idEvent));
         if (!e) return;
-        const n = v => (v == null || v === '' || isNaN(+v) ? null : +v);
-        e.hs = n(x.intHomeScore); e.as = n(x.intAwayScore);
-        if (x.strStatus) e.status = x.strStatus;
+        const hs = num(x.intHomeScore), as = num(x.intAwayScore);
+        if (hs != null && as != null) { e.hs = hs; e.as = as; e.__live = true; }
+        if (typeof x.strStatus === 'string' && x.strStatus) e.status = x.strStatus.slice(0, 20);
       });
     }
     renderScores();
@@ -1058,50 +1121,49 @@ async function liveTick() {
 }
 
 /* ── VIDEOS ─────────────────────────────────────────── */
-function ytThumb(v) {
-  return /^[A-Za-z0-9_-]{11}$/.test(v.videoId || '') ? `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg` : '';
+function validVideo(v) { return v && typeof v === 'object' && /^[A-Za-z0-9_-]{11}$/.test(v.videoId || ''); }
+function viewsText(v) {
+  const n = num(v.views);
+  return n == null || n < 0 ? '' : `${n.toLocaleString('es-MX')} vistas`;
 }
 function renderVideos(d) {
-  const own = d.own || [], liga = d.liga || [];
-  const grid = $('videos-grid');
+  const own = arr(d.own).filter(validVideo), liga = arr(d.liga).filter(validVideo);
   const list = [...own.slice(0, 3), ...liga.slice(0, 3)];
-  if (grid) {
-    grid.innerHTML = list.length ? list.map(v => {
-      const thumb = ytThumb(v);
-      if (!thumb) return '';
-      const views = v.views != null ? `${Number(v.views).toLocaleString('es-MX')} vistas · ` : '';
-      return `
+  setHTML('videos-grid', list.length ? list.map(v => {
+    const views = viewsText(v), when = relativeTime(v.publishedAt);
+    return `
       <article class="video-card">
-        <a href="https://www.youtube.com/watch?v=${v.videoId}" target="_blank" rel="noopener noreferrer" class="video-card-thumb">
-          <img src="${thumb}" alt="" loading="lazy">
+        <a href="https://www.youtube.com/watch?v=${v.videoId}" target="_blank" rel="noopener noreferrer" class="video-card-thumb" aria-label="${esc(v.title)}">
+          <img src="https://i.ytimg.com/vi/${v.videoId}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
           <div class="video-play-btn"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="rgba(0,0,0,.5)"/><path d="M24 20l20 10-20 10z" fill="white"/></svg></div>
         </a>
         <div class="video-card-body">
           <div class="video-card-channel">${esc(v.channel)}</div>
           <div class="video-card-title">${esc(v.title)}</div>
-          <div class="video-card-meta">${views}${relativeTime(v.publishedAt)}</div>
+          <div class="video-card-meta">${views}${views && when ? ' · ' : ''}${when}</div>
         </div>
       </article>`;
-    }).join('') : '<div class="agenda-empty">Sin videos disponibles por ahora.</div>';
-  }
+  }).join('') : '<div class="agenda-empty">Sin videos disponibles por ahora.</div>');
+
   // Tarjeta de YouTube en Redes: último video del canal propio.
   const v = own[0];
-  if (v && ytThumb(v) && $('social-yt')) {
+  if (v && $('social-yt')) {
     $('social-yt').href = `https://www.youtube.com/watch?v=${v.videoId}`;
-    $('social-yt-thumb').innerHTML = `<img src="${ytThumb(v)}" alt="" loading="lazy">`;
-    $('social-yt-text').textContent = v.title;
-    const views = v.views != null ? `▶ ${Number(v.views).toLocaleString('es-MX')} vistas` : 'Último video';
-    $('social-yt-meta').innerHTML = `<span>${views}</span><span>${relativeTime(v.publishedAt)}</span>`;
+    setHTML('social-yt-thumb', `<img src="https://i.ytimg.com/vi/${v.videoId}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">`);
+    $('social-yt-text').textContent = txt(v.title);
+    const views = viewsText(v);
+    setHTML('social-yt-meta', `<span>${views ? '▶ ' + views : 'Último video'}</span><span>${relativeTime(v.publishedAt)}</span>`);
   }
 }
 async function loadVideos() {
   try {
     const d = await getJSON('videos.json');
+    if (!Array.isArray(d.own) && !Array.isArray(d.liga)) throw new Error('videos.json: sin listas');
     renderVideos(d);
     stamp.videos = d.updatedAt; renderStamp();
   } catch (err) {
     console.warn('[TFF] videos:', err.message);
-    if ($('videos-grid')) $('videos-grid').innerHTML = '<div class="agenda-empty">No se pudieron cargar los videos.</div>';
+    fail(['videos-grid'], 'No se pudieron cargar los videos.');
   }
 }
 
@@ -1110,13 +1172,14 @@ const stamp = {};
 function renderStamp() {
   const el = $('data-stamp');
   if (!el) return;
-  const t = Object.values(stamp).filter(Boolean).sort().pop();
+  const t = Object.values(stamp).filter(s => !isNaN(ms(s))).sort().pop();
   if (!t) return;
   el.textContent = `Noticias: Google News · Partidos y tabla: TheSportsDB · Videos: YouTube · Datos de ${fmt(t, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false })} h`;
 }
 
 /* ── NAV ACTIVA ─────────────────────────────────────── */
 (function () {
+  if (!('IntersectionObserver' in window)) return;
   const sections = ['redes', 'noticias', 'liga', 'seleccion', 'multimedia'];
   const links = document.querySelectorAll('.nav-links a');
   const obs = new IntersectionObserver(entries => {
@@ -1129,10 +1192,20 @@ function renderStamp() {
 })();
 
 /* ── INICIO ─────────────────────────────────────────── */
+let lastLoad = 0;
+function loadAll() {
+  lastLoad = Date.now();
+  return Promise.all([loadNews(), loadScores(), loadVideos()]);
+}
 document.addEventListener('DOMContentLoaded', () => {
-  loadNews(); loadScores(); loadVideos();
-  setInterval(() => { loadNews(); loadScores(); loadVideos(); }, CFG.refresh);
+  if (window.name === 'tff-test') return;                 // tests/browser.html controla la carga
+  loadAll();
+  // Con la pestaña oculta no se consulta nada; al volver se pone al día.
+  setInterval(() => { if (!document.hidden) loadAll(); }, CFG.refresh);
   setInterval(liveTick, CFG.live.every);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - lastLoad > CFG.refresh) loadAll();
+  });
 });
 </script>
 </body>

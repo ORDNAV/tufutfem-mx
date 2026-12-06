@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pruebas de la página: lógica, escritorio y carga</title>
+<style>
+body{font:13px/1.5 ui-monospace,Menlo,monospace;margin:16px;color:#111}
+.ok{color:#0a7a2f}.bad{color:#b00020;font-weight:700}
+table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #ccc;padding:2px 8px;text-align:left}
+iframe{width:1280px;height:600px;border:1px solid #ccc}
+</style>
+</head>
+<body>
+<h1>Pruebas de index.html</h1>
+<p>Se sirve la raíz del repositorio por HTTP y se abre <code>tests/browser.html</code>.
+La página se carga en un marco con nombre <code>tff-test</code>, que desactiva su carga automática de datos.</p>
+<div id="log"></div>
+<pre id="out">PENDIENTE</pre>
+<iframe name="tff-test" id="f" src="../index.html"></iframe>
+<img src="/__hold" alt="" hidden>
+<script>
+'use strict';
+const results = [], metrics = {};
+let group = '';
+function check(name, got, want) {
+  const g = JSON.stringify(got), w = JSON.stringify(want), ok = g === w;
+  results.push({ group, name, ok, got: ok ? undefined : got, want: ok ? undefined : want });
+}
+function truthy(name, cond, detail) { results.push({ group, name, ok: !!cond, got: cond ? undefined : detail }); }
+
+document.getElementById('f').addEventListener('load', async () => {
+  const W = document.getElementById('f').contentWindow, D = W.document;
+  const ev = code => W.eval(code);
+  const $ = id => D.getElementById(id);
+  const realFetch = W.fetch.bind(W);
+  const json = (obj, status = 200) => Promise.resolve(new W.Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } }));
+  try {
+    /* ══ 1. LÓGICA ═════════════════════════════════════ */
+    group = 'lógica: utilidades';
+    check('esc escapa los seis caracteres', W.esc(`<a href="x" on='y'>&\``), '&lt;a href=&quot;x&quot; on=&#39;y&#39;&gt;&amp;&#96;');
+    check('esc con null y número', [W.esc(null), W.esc(undefined), W.esc(0)], ['', '', '0']);
+    check('esc con objetos, arreglos, NaN y booleanos', [{}, [], NaN, true, () => 1].map(W.esc), ['', '', '', '', '']);
+    check('safeUrl', ['https://a.mx/x?y=1&z=2', 'http://a.mx', 'javascript:alert(1)', 'https://a.mx/" onclick="x', 'https://a.mx/ x', '//a.mx', null, 5, 'https://']
+      .map(W.safeUrl), ['https://a.mx/x?y=1&amp;z=2', '#', '#', '#', '#', '#', '#', '#', '#']);
+    check('num', [0, '0', '7', 2.9, -1, '', null, undefined, 'x', NaN, Infinity, true, [], {}].map(W.num),
+      [0, 0, 7, 2, -1, null, null, null, null, null, null, null, 0, null]);
+    check('shortTeam', ['América Femenil', 'Pumas UNAM femenil', 'Femenil FC', null].map(W.shortTeam), ['América', 'Pumas UNAM', 'Femenil FC', '']);
+    check('arr descarta lo que no es objeto', W.arr([null, 1, 'a', {}, [1]]).length, 2);
+    check('arr con entrada inválida', [W.arr(null), W.arr('x'), W.arr({})], [[], [], []]);
+
+    group = 'lógica: tiempo relativo (límites)';
+    const N = Date.UTC(2026, 11, 5, 18, 0, 0), at = s => new Date(N - s * 1000).toISOString();
+    check('59 s', W.relativeTime(at(59), N), 'Ahora');
+    check('60 s', W.relativeTime(at(60), N), 'Hace 1 min');
+    check('3 599 s', W.relativeTime(at(3599), N), 'Hace 59 min');
+    check('3 600 s', W.relativeTime(at(3600), N), 'Hace 1 h');
+    check('86 399 s', W.relativeTime(at(86399), N), 'Hace 23 h');
+    check('86 400 s', W.relativeTime(at(86400), N), 'Hace 1 d');
+    check('fecha futura', W.relativeTime(at(-500), N), 'Ahora');
+    check('fecha inválida', [W.relativeTime('x', N), W.relativeTime(null, N), W.relativeTime(undefined, N)], ['', '', '']);
+    check('fmt con fecha inválida no escribe "Invalid Date"', W.fmt('basura', { hour: '2-digit' }), '');
+    check('hora en tiempo del centro (21:00 UTC = 15:00)', W.fmt('2026-12-09T21:00:00Z', { hour: '2-digit', minute: '2-digit', hour12: false }), '15:00');
+
+    /* ══ 2. PRUEBA DE ESCRITORIO: estado de un partido ═══
+       Inicio T = 2026-12-09 21:00 UTC; ventana de juego = 150 min.
+       La columna "esperado" se dedujo a mano de las reglas de matchState. */
+    group = 'escritorio: matchState';
+    const T = Date.UTC(2026, 11, 9, 21, 0, 0), MIN = 60000;
+    const desk = [
+      //  caso                                   now            status  hs    as    esperado
+      ['1 h antes, sin marcador',                T - 60 * MIN,  'NS',   null, null, 'next'],
+      ['instante de inicio',                     T,             'NS',   null, null, 'live'],
+      ['minuto 90, la fuente no actualiza',      T + 90 * MIN,  'NS',   null, null, 'live'],
+      ['minuto 90, fuente en 2T con 1-0',        T + 90 * MIN,  '2H',   1,    0,    'live'],
+      ['fin exacto de la ventana',               T + 150 * MIN, 'NS',   null, null, 'live'],
+      ['1 ms después de la ventana, sin marcador', T + 150 * MIN + 1, 'NS', null, null, 'stale'],
+      ['después de la ventana, con marcador',    T + 151 * MIN, 'NS',   2,    1,    'final'],
+      ['después de la ventana, 0-0',             T + 151 * MIN, 'NS',   0,    0,    'final'],
+      ['minuto 30, la fuente dice FT',           T + 30 * MIN,  'FT',   2,    1,    'final'],
+      ['10 días después, FT sin marcador',       T + 14400 * MIN, 'FT', null, null, 'final'],
+      ['pospuesto, un día antes',                T - 1440 * MIN, 'PST', null, null, 'off'],
+      ['pospuesto, 3 h después',                 T + 180 * MIN, 'PST',  null, null, 'stale'],
+      ['marcador como texto "2"/"0"',            T + 151 * MIN, '',     '2',  '0',  'final'],
+      ['marcador a medias (solo local)',         T + 151 * MIN, 'NS',   1,    null, 'stale'],
+      ['estado en minúsculas "ft"',              T + 10 * MIN,  'ft',   1,    1,    'final'],
+    ];
+    desk.forEach(([name, now, status, hs, as, want]) =>
+      check(name, W.matchState({ ts: '2026-12-09T21:00:00Z', status, hs, as }, now), want));
+    check('fecha inválida', ['x', null, undefined, ''].map(ts => W.matchState({ ts, status: 'FT', hs: 1, as: 0 }, T)), ['stale', 'stale', 'stale', 'stale']);
+    check('evento null', W.matchState(null, T), 'stale');
+    metrics.deskTable = desk.map(r => ({ caso: r[0], min: Math.round((r[1] - T) / MIN), estado: r[2], marcador: `${r[3]}-${r[4]}`, esperado: r[5],
+      obtenido: W.matchState({ ts: '2026-12-09T21:00:00Z', status: r[2], hs: r[3], as: r[4] }, r[1]) }));
+
+    group = 'escritorio: agenda';
+    const mk = (id, off, status, hs, as) => ({ id, ts: new Date(T + off * MIN).toISOString(), status, hs, as, home: id + 'H Femenil', away: id + 'A' });
+    const agenda = W.splitMatches([
+      mk('a', -4000, 'FT', 1, 0), mk('b', -200, 'NS', 3, 3), mk('c', -60, 'NS', null, null),
+      mk('d', 30, 'NS', null, null), mk('e', 2000, 'NS', null, null), mk('f', -300, 'NS', null, null),
+      mk('g', 500, 'PST', null, null), mk('h', -9000, 'FT', 0, 2)
+    ], T);
+    check('en juego', agenda.live.map(e => e.id), ['c']);
+    check('próximos: en juego primero, luego por fecha', agenda.next.map(e => e.id), ['c', 'd', 'g', 'e']);
+    check('resultados: del más reciente al más antiguo', agenda.past.map(e => e.id), ['b', 'a', 'h']);
+    check('sin eventos', W.splitMatches(null, T), { live: [], next: [], past: [] });
+
+    group = 'escritorio: reparto de noticias';
+    const art = (t, h, s = 'M') => ({ title: t, link: 'https://n.g/' + encodeURIComponent(t), pubDate: new Date(N - h * 3600e3).toISOString(), source: s });
+    const news = {
+      liga: [art('L1', 1), art('L2', 4), art('L3', 6), art('L4', 8), art('L5', 9), art('L6', 30)],
+      seleccion: [art('S1', 2), art('S2', 5), art('S3', 7)],
+      general: [art('G1', 3), art('G2', 10)],
+      internacional: [art('I1', 1), art('I2', 2), art('I3', 3), art('I4', 4)]
+    };
+    const pn = W.processNews(news), ids = l => l.map(a => a.title);
+    check('portada: las 3 más recientes', ids(pn.top), ['L1', 'S1', 'G1']);
+    check('liga: 4 siguientes de su feed', ids(pn.liga), ['L2', 'L3', 'L4', 'L5']);
+    check('selección: lo que queda de su feed', ids(pn.seleccion), ['S2', 'S3']);
+    check('internacional: 3', ids(pn.internacional), ['I1', 'I2', 'I3']);
+    check('lista: el resto, por fecha', ids(pn.list), ['G2', 'L6']);
+    const allShown = [...pn.top, ...pn.liga, ...pn.seleccion, ...pn.internacional, ...pn.list].map(a => a.title);
+    check('ninguna nota repetida', allShown.length, new Set(allShown).size);
+    check('recientes: 8 más nuevas', ids(pn.recent), ['L1', 'S1', 'G1', 'L2', 'S2', 'L3', 'S3', 'L4']);
+    const dup = W.processNews({ liga: [art('X', 1), art('X', 2), { title: 'Y', link: 'https://n.g/X', pubDate: at(0) }], seleccion: [art('X', 3)] });
+    check('mismo enlace o mismo título no se repite', [...dup.top, ...dup.liga, ...dup.list].length, 1);
+    check('entradas inválidas', ['', null, 5, [], { liga: 'x' }, { liga: [null, 3, {}, { title: 'a' }, { title: '', link: 'https://a.mx' }, { title: 'a', link: 'http://a.mx' }] }]
+      .map(d => W.processNews(d).top.length), [0, 0, 0, 0, 0, 0]);
+    const noDate = W.processNews({ liga: [{ title: 'Sin fecha', link: 'https://a.mx/1' }, art('Con fecha', 1)] });
+    check('nota sin fecha queda al final', ids(noDate.top), ['Con fecha', 'Sin fecha']);
+
+    /* ══ 3. PINTADO CON DATOS NORMALES ═════════════════ */
+    group = 'pintado';
+    W.renderNews(news);
+    check('titular', $('hero-title').textContent, 'L1');
+    check('enlace del titular', $('hero-cta').getAttribute('href'), 'https://n.g/L1');
+    check('tarjetas liga / selección / internacional / lista',
+      [D.querySelectorAll('.liga-card').length, D.querySelectorAll('.seleccion-main,.seleccion-card').length, D.querySelectorAll('.tennis-card').length, D.querySelectorAll('.article-item').length], [4, 2, 3, 2]);
+    W.renderNews({ liga: [art('Única', 1)] });
+    check('con una sola nota: secundarias ocultas', [$('hero-mini-1').hidden, $('hero-mini-2').hidden], [true, true]);
+    check('con una sola nota: secciones vacías ocultas', [$('liga').hidden, $('seleccion').hidden, $('internacional').hidden], [true, true, true]);
+    check('estilo real de un bloque oculto', W.getComputedStyle($('hero-mini-1')).display, 'none');
+    W.renderNews(news);
+    check('las secciones vuelven al haber notas', [$('liga').hidden, $('hero-mini-1').hidden], [false, false]);
+    let threw = false; try { W.renderNews({}); } catch (e) { threw = true; }
+    check('sin notas válidas se rechaza y se conserva lo pintado', [threw, $('hero-title').textContent], [true, 'L1']);
+
+    ev(`SCORES = ${JSON.stringify({ season: '2026-2027', events: [mk('a', -4000, 'FT', 1, 0), mk('c', -60, 'NS', null, null), mk('d', 600, 'NS', null, null)],
+      table: [{ rank: 1, team: 'América Femenil', played: 14, won: 12, drawn: 1, lost: 1, gf: 63, ga: 13, pts: 37 }, { rank: 2, team: 'Juárez Femenil', played: 14, won: 4, drawn: 0, lost: 10, gf: 9, ga: 21, pts: 12 }] })}`);
+    W.renderScores(T);
+    check('filas de agenda', D.querySelectorAll('.ag-row').length, 3);
+    check('etiquetas de agenda', [...D.querySelectorAll('.ag-when')].map(e => e.textContent), ['En juego', 'jue 10 de dic', 'Final · dom 6 de dic']);
+    check('aviso "En juego" visible', $('live-badge').style.display, '');
+    check('diferencia de goles con signo', [...D.querySelectorAll('.tb tbody tr')].map(r => r.children[6].textContent), ['+50', '-12']);
+    check('portada: en juego, próximo y último resultado', D.querySelectorAll('#score-matches .score-match').length, 3);
+    W.renderScores(T + 100000 * MIN);
+    check('todo en el pasado: aviso oculto', $('live-badge').style.display, 'none');
+    ev('SCORES = {}'); W.renderScores(T);
+    check('sin datos: mensajes de vacío', [$('agenda-body').textContent.includes('Sin partidos'), $('tabla-body').textContent.includes('no disponible')], [true, true]);
+
+    W.renderVideos({ own: [{ videoId: 'abcdefghijk', title: 'V1', views: 1875, publishedAt: new Date(Date.now() - 3600e3).toISOString(), channel: 'TuFutFemMX' }], liga: [{ videoId: 'malo' }, null, { videoId: 'ABCDEFGHIJK', title: 'V2', views: null, channel: 'Liga' }] });
+    check('videos válidos pintados', D.querySelectorAll('.video-card').length, 2);
+    check('vistas y ausencia de vistas', [...D.querySelectorAll('.video-card-meta')].map(e => e.textContent), ['1,875 vistas · Hace 1 h', '']);
+    check('tarjeta de YouTube apunta al último video', $('social-yt').getAttribute('href'), 'https://www.youtube.com/watch?v=abcdefghijk');
+
+    /* ══ 4. CARGA: datos hostiles ══════════════════════ */
+    group = 'carga: inyección';
+    W.__pwn = 0;
+    const X = [`<img src=x onerror="__pwn=1">`, `"><script>__pwn=1<\/script>`, `' onmouseover='__pwn=1`, `</div><iframe src="javascript:__pwn=1">`, '`${__pwn=1}`', '&lt;b&gt;', '‮rtl'];
+    const evil = (t, i) => ({ title: t, link: i % 2 ? 'https://n.g/' + i : `https://n.g/${i}" onclick="__pwn=1`, pubDate: t, source: t });
+    W.renderNews({ liga: X.map(evil).concat(X.map((t, i) => ({ title: t + i, link: 'https://n.g/ok' + i, pubDate: at(i), source: t }))),
+      seleccion: X.map((t, i) => ({ title: 's' + t, link: 'https://n.g/s' + i, pubDate: at(i), source: t })),
+      general: X.map((t, i) => ({ title: 'g' + t, link: 'https://n.g/g' + i, pubDate: at(i), source: t })),
+      internacional: X.map((t, i) => ({ title: 'i' + t, link: 'https://n.g/i' + i, pubDate: at(i), source: t })) });
+    ev(`SCORES = ${JSON.stringify({ season: X[0], events: X.map((t, i) => ({ id: t, ts: new Date(T + (i - 3) * 100 * MIN).toISOString(), status: t, hs: i % 2 ? t : 1, as: 1, home: t, away: t, homeBadge: `https://x.mx/a" onerror="__pwn=1`, awayBadge: 'javascript:__pwn=1' })),
+      table: X.map((t, i) => ({ rank: i + 1, team: t, badge: t, played: t, won: t, drawn: t, lost: t, gf: t, ga: t, pts: t })) })}`);
+    W.renderScores(T);
+    W.renderVideos({ own: X.map(t => ({ videoId: t, title: t, channel: t, views: t, publishedAt: t })).concat([{ videoId: 'abcdefghijk', title: X[0], channel: X[1], views: X[2], publishedAt: X[3] }]), liga: X });
+    await new Promise(r => setTimeout(r, 300));
+    check('ningún código inyectado se ejecutó', W.__pwn, 0);
+    check('no se creó ningún elemento ajeno', [D.querySelectorAll('img[src="x"]').length, D.querySelectorAll('iframe').length, D.querySelectorAll('[onclick*="__pwn"],[onmouseover],[onerror*="__pwn"]').length, D.body.querySelectorAll('script').length], [0, 0, 0, 1]);
+    const hrefs = [...D.querySelectorAll('main a,section a')].map(a => a.getAttribute('href'));
+    truthy('todos los enlaces son https o internos', hrefs.every(h => /^https:\/\/[^\s"'<>]+$/.test(h) || /^#/.test(h)), hrefs.filter(h => !/^(https:\/\/|#)/.test(h)));
+    truthy('todas las imágenes vienen de los dos orígenes previstos', [...D.images].every(i => /^https:\/\/(i\.ytimg\.com|x\.mx)\//.test(i.src)) && D.querySelectorAll('img[src^="https://x.mx"]').length === 0, [...D.images].map(i => i.src));
+    check('el texto hostil se muestra como texto', D.querySelector('.liga-card-title').textContent.includes('<'), true);
+    check('la tabla solo contiene números o guion', [...D.querySelectorAll('.tb tbody td')].filter((td, i) => i % 8 !== 1).every(td => /^(–|[+-]?\d+)$/.test(td.textContent)), true);
+
+    group = 'carga: formas inesperadas';
+    const shapes = [null, undefined, 0, '', 'x', [], [[]], { events: 'x', table: 5 }, { events: [null, 1, 'a', [], {}], table: [null, {}, { rank: 'x', team: 3 }] }, { events: { length: 3 } }, { events: [{ ts: {} }, { ts: [] }, { ts: 1e300 }, { id: {}, ts: '2026-12-09T21:00:00Z', home: {}, away: [], status: {}, hs: {}, as: [] }] }];
+    let crashes = [];
+    shapes.forEach((s, i) => {
+      try { ev(`SCORES = ${JSON.stringify(s === undefined ? null : s)} || {}`); W.renderScores(T); } catch (e) { crashes.push('scores#' + i + ': ' + e.message); }
+      try { W.renderVideos(s && typeof s === 'object' ? { own: s, liga: s.events } : {}); } catch (e) { crashes.push('videos#' + i + ': ' + e.message); }
+      try { W.processNews(s); W.processNews({ liga: s, seleccion: s && s.events, general: [s], internacional: s }); } catch (e) { crashes.push('news#' + i + ': ' + e.message); }
+    });
+    check('ninguna forma rompe el pintado', crashes, []);
+    truthy('no aparece "undefined", "NaN", "[object" ni "Invalid Date"', !/undefined|NaN|\[object|Invalid Date/.test($('agenda-body').textContent + $('tabla-body').textContent + $('score-matches').textContent + $('videos-grid').textContent), $('agenda-body').textContent.slice(0, 200));
+
+    /* ══ 5. CARGA: volumen y repetición ════════════════ */
+    group = 'carga: volumen';
+    const bigNews = {}; ['liga', 'seleccion', 'general', 'internacional'].forEach((k, j) => bigNews[k] = Array.from({ length: 5000 }, (_, i) => art(`${k} ${i} ` + 'ñ'.repeat(200), i / 60 + j, 'Medio ' + i)));
+    let t0 = performance.now(); W.renderNews(bigNews); metrics.news20000_ms = Math.round(performance.now() - t0);
+    check('20 000 notas: la página sigue mostrando 26', D.querySelectorAll('.article-item,.liga-card,.seleccion-main,.seleccion-card,.tennis-card').length + 3, 26);
+    ev(`SCORES = ${JSON.stringify({ season: 's', events: Array.from({ length: 5000 }, (_, i) => mk('e' + i, (i - 2500) * 7, i < 2400 ? 'FT' : 'NS', i < 2400 ? i % 5 : null, i < 2400 ? i % 3 : null)),
+      table: Array.from({ length: 500 }, (_, i) => ({ rank: i + 1, team: 'Equipo ' + i, played: 1, won: 1, drawn: 0, lost: 0, gf: 2, ga: 1, pts: 3 })) })}`);
+    t0 = performance.now(); W.renderScores(T); metrics.scores5000_ms = Math.round(performance.now() - t0);
+    check('5 000 partidos: agenda limitada a 6 + 6', D.querySelectorAll('.ag-row').length, 12);
+    check('tabla de 500 filas: limitada a 30', D.querySelectorAll('.tb tbody tr').length, 30);
+    t0 = performance.now(); W.renderVideos({ own: Array.from({ length: 5000 }, (_, i) => ({ videoId: 'abcdefghi' + String(i % 100).padStart(2, '0'), title: 't' + i })), liga: [] }); metrics.videos5000_ms = Math.round(performance.now() - t0);
+    check('5 000 videos: se pintan 3', D.querySelectorAll('.video-card').length, 3);
+    truthy('cada pintado masivo tarda menos de 1.5 s', metrics.news20000_ms < 1500 && metrics.scores5000_ms < 1500 && metrics.videos5000_ms < 1500, [metrics.news20000_ms, metrics.scores5000_ms, metrics.videos5000_ms]);
+
+    group = 'carga: repetición';
+    W.renderNews(news); ev(`SCORES = ${JSON.stringify({ events: [mk('a', -4000, 'FT', 1, 0), mk('d', 600, 'NS', null, null)], table: [] })}`); W.renderScores(T);
+    const nodes0 = D.getElementsByTagName('*').length, tick0 = $('ticker-track').firstChild, row0 = D.querySelector('.ag-row');
+    t0 = performance.now();
+    for (let i = 0; i < 1000; i++) { W.renderNews(news); W.renderScores(T); }
+    metrics.refresh1000_ms = Math.round(performance.now() - t0);
+    check('1 000 relecturas: el número de nodos no crece', D.getElementsByTagName('*').length, nodes0);
+    truthy('sin cambios en los datos no se toca el DOM', $('ticker-track').firstChild === tick0 && D.querySelector('.ag-row') === row0, 'se reconstruyó');
+    truthy('1 000 relecturas en menos de 2 s', metrics.refresh1000_ms < 2000, metrics.refresh1000_ms);
+
+    /* ══ 6. CARGA: fallas de red ═══════════════════════ */
+    group = 'carga: red';
+    let mode = 'ok', hits = [];
+    const good = { 'news.json': Object.assign({ updatedAt: '2026-12-05T23:44:35Z' }, news), 'scores.json': { updatedAt: '2026-12-05T23:40:00Z', season: 's', events: [mk('c', -60, 'NS', null, null)], table: [] }, 'videos.json': { updatedAt: '2026-12-05T23:00:00Z', own: [{ videoId: 'abcdefghijk', title: 'V' }], liga: [] } };
+    W.fetch = (url) => {
+      url = String(url); hits.push(url);
+      if (url.includes('thesportsdb')) return mode === 'livefail' ? Promise.reject(new TypeError('red')) : json({ events: [{ idEvent: 'c', intHomeScore: '2', intAwayScore: '1', strStatus: '2H' }, { idEvent: 'zzz', intHomeScore: '9', intAwayScore: '9' }, null] });
+      const name = url.split('/').pop().split('?')[0];
+      if (mode === '404') return json({}, 404);
+      if (mode === 'html') return Promise.resolve(new W.Response('<html>no es json', { status: 200 }));
+      if (mode === 'reject') return Promise.reject(new TypeError('sin red'));
+      if (mode === 'array') return json([1, 2]);
+      if (mode === 'empty') return json({});
+      return json(good[name]);
+    };
+    // Estado inicial limpio para ver los avisos de error de primera carga.
+    ['score-matches', 'agenda-body', 'tabla-body', 'videos-grid'].forEach(id => { $(id).__html = ''; $(id).innerHTML = ''; });
+    for (const m of ['404', 'html', 'reject', 'array']) {
+      mode = m; let err = null;
+      try { await W.loadAll(); } catch (e) { err = e.message; }
+      check(`modo ${m}: no lanza excepción`, err, null);
+    }
+    check('primera carga fallida: aviso visible', [$('agenda-body').textContent, $('videos-grid').textContent], ['No se pudieron cargar los datos.', 'No se pudieron cargar los videos.']);
+    check('noticias ya pintadas se conservan tras la falla', $('hero-title').textContent, 'L1');
+    mode = 'ok'; hits = [];
+    const realNow = W.Date.now; W.Date.now = () => T;        // el partido "c" queda en juego
+    await W.loadAll(); await new Promise(r => setTimeout(r, 200));
+    check('recuperación: agenda pintada', D.querySelectorAll('.ag-row').length, 1);
+    check('partido en juego: se consultó la fuente una vez, por su fecha', hits.filter(h => h.includes('thesportsdb')).map(h => h.split('?')[1]), ['d=2026-12-09&l=5206']);
+    check('marcador directo aplicado', D.querySelector('.ag-score').textContent.replace(/\s+/g, ' ').trim(), '2 – 1');
+    check('evento desconocido de la fuente no se agrega', ev('SCORES.events.length'), 1);
+    hits = []; await W.loadScores(); await new Promise(r => setTimeout(r, 200));
+    check('al releer el archivo no se pierde el marcador directo', D.querySelector('.ag-score').textContent.replace(/\s+/g, ' ').trim(), '2 – 1');
+    mode = 'livefail'; let liveErr = null;
+    try { await W.liveTick(); } catch (e) { liveErr = e.message; }
+    check('falla de la fuente directa: sin excepción y marcador conservado', [liveErr, D.querySelector('.ag-score').textContent.replace(/\s+/g, ' ').trim()], [null, '2 – 1']);
+    for (const m of ['404', 'reject', 'empty']) { mode = m; await W.loadAll(); }
+    check('fallas posteriores: los datos ya pintados no se sustituyen por avisos', [D.querySelectorAll('.ag-row').length, D.querySelectorAll('.video-card').length, $('hero-title').textContent], [1, 1, 'L1']);
+    truthy('sello de actualización: usa la fecha más reciente', $('data-stamp').textContent.includes('5 dic') && $('data-stamp').textContent.includes('17:44'), $('data-stamp').textContent);
+    mode = 'ok'; hits = [];
+    t0 = performance.now(); await Promise.all(Array.from({ length: 200 }, () => W.loadAll())); metrics.loadAll200_ms = Math.round(performance.now() - t0);
+    check('200 cargas simultáneas: 600 lecturas de archivo', hits.filter(h => h.includes('data/')).length, 600);
+    truthy('200 cargas simultáneas: como máximo 1 consulta directa en curso', hits.filter(h => h.includes('thesportsdb')).length <= 1, hits.filter(h => h.includes('thesportsdb')).length);
+    check('200 cargas simultáneas: una sola agenda', D.querySelectorAll('#agenda-body .ag-row').length, 1);
+    W.Date.now = realNow; W.fetch = realFetch;
+
+    group = 'búsqueda';
+    let opened = null; W.open = (u) => { opened = u; return null; };
+    $('search-btn').click();
+    check('abre el panel', $('search-overlay').classList.contains('open'), true);
+    $('search-input').value = '  ' + X[1] + ' & tigres  ';
+    $('search-input').dispatchEvent(new W.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    truthy('la consulta va codificada a Google News', opened && opened.startsWith('https://news.google.com/search?q=%22%3E%3Cscript') && !/[<>"]/.test(opened), opened);
+    check('cierra el panel tras buscar', $('search-overlay').classList.contains('open'), false);
+    opened = null; $('search-input').value = '   ';
+    $('search-input').dispatchEvent(new W.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    check('consulta vacía: no abre nada', opened, null);
+  } catch (e) {
+    results.push({ group, name: 'EXCEPCIÓN EN EL ARNÉS', ok: false, got: String(e && e.stack || e) });
+  }
+  const failed = results.filter(r => !r.ok);
+  const byGroup = {}; results.forEach(r => { (byGroup[r.group] = byGroup[r.group] || [0, 0])[r.ok ? 0 : 1]++; });
+  document.getElementById('log').innerHTML = results.map(r => `<div class="${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓' : '✗'} [${r.group}] ${r.name}</div>`).join('');
+  document.getElementById('out').textContent = JSON.stringify({ total: results.length, failed: failed.length, byGroup, metrics, failures: failed }, null, 1);
+});
+</script>
+</body>
+</html>

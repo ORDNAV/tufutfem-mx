@@ -20,16 +20,20 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+
+      - name: Pruebas del script de datos
+        run: python3 -m unittest discover -s tests
 
       - name: Preparar sitio
         run: |
           mkdir -p _site/data
-          cp index.html _site/
+          cp index.html sitemap.xml _site/
           cp data/*.json _site/data/
           # Datos de la publicación anterior: se conservan si una fuente falla hoy.
           base="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/data"
@@ -42,9 +46,9 @@ jobs:
       - name: Actualizar datos
         run: python3 scripts/update_data.py _site/data
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
