@@ -1207,6 +1207,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!document.hidden && Date.now() - lastLoad > CFG.refresh) loadAll();
   });
 });
+
+/* Contador de visitas (abacus.jasoncameron.dev, sin cookies ni datos personales) */
+(function () {
+  if (location.hostname !== 'ordnav.github.io' || navigator.webdriver || window.name === 'tff-test') return;
+  var hit = function (k) { try { fetch('https://abacus.jasoncameron.dev/hit/tufutfem-mx/' + k, { keepalive: true }).catch(function () {}); } catch (e) {} };
+  hit('vistas');
+  var nueva = true;
+  try { nueva = !sessionStorage.getItem('v'); sessionStorage.setItem('v', '1'); } catch (e) {}
+  if (nueva) hit('visitas');
+})();
 </script>
 </body>
 </html>
