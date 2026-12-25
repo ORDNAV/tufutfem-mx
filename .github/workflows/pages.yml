@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.reintento1.outputs.page_url || steps.reintento2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -50,5 +50,23 @@ jobs:
         with:
           path: _site
 
+      # El servicio de Pages rechaza a veces un despliegue ("try again later").
+      # Se reintenta hasta dos veces antes de marcar la ejecución como fallida.
       - id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+
+      - id: reintento1
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - if: steps.reintento1.outcome == 'failure'
+        run: sleep 90
+
+      - id: reintento2
+        if: steps.reintento1.outcome == 'failure'
         uses: actions/deploy-pages@v5
